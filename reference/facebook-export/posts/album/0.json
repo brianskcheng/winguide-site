@@ -1,0 +1,80 @@
+{
+  "name": "Cover photos",
+  "photos": [
+    {
+      "uri": "this_profile's_activity_across_facebook/posts/media/Coverphotos_206387815066419/102582188779616.jpg",
+      "creation_timestamp": 1626292902,
+      "media_metadata": {
+        "photo_metadata": {
+          "exif_data": [
+            {
+              "upload_ip": "61.93.98.247",
+              "taken_timestamp": 1626292924
+            }
+          ]
+        }
+      },
+      "title": "Cover photos"
+    },
+    {
+      "uri": "this_profile's_activity_across_facebook/posts/media/Coverphotos_206387815066419/102584272112741.jpg",
+      "creation_timestamp": 1626293268,
+      "media_metadata": {
+        "photo_metadata": {
+          "exif_data": [
+            {
+              "upload_ip": "61.93.98.247",
+              "taken_timestamp": 1626293152
+            }
+          ]
+        }
+      },
+      "title": "Cover photos"
+    },
+    {
+      "uri": "this_profile's_activity_across_facebook/posts/media/Coverphotos_206387815066419/102586228779212.jpg",
+      "creation_timestamp": 1626293510,
+      "media_metadata": {
+        "photo_metadata": {
+          "exif_data": [
+            {
+              "upload_ip": "61.93.98.247",
+              "taken_timestamp": 1626293406
+            }
+          ]
+        }
+      },
+      "title": "Cover photos"
+    },
+    {
+      "uri": "this_profile's_activity_across_facebook/posts/media/Coverphotos_206387815066419/206387801733087.jpg",
+      "creation_timestamp": 1664245870,
+      "media_metadata": {
+        "photo_metadata": {
+          "exif_data": [
+            {
+              "taken_timestamp": 1664245873
+            }
+          ]
+        }
+      },
+      "title": "Cover photos"
+    }
+  ],
+  "cover_photo": {
+    "uri": "this_profile's_activity_across_facebook/posts/media/Coverphotos_206387815066419/206387801733087.jpg",
+    "creation_timestamp": 1664245870,
+    "media_metadata": {
+      "photo_metadata": {
+        "exif_data": [
+          {
+            "taken_timestamp": 1664245873
+          }
+        ]
+      }
+    },
+    "title": "Cover photos"
+  },
+  "last_modified_timestamp": 1664245873,
+  "description": ""
+}

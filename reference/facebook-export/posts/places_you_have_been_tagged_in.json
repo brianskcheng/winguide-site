@@ -1,0 +1,184 @@
+[
+  {
+    "media": [
+      
+    ],
+    "label_values": [
+      {
+        "label": "Visit time",
+        "timestamp_value": 1647886302
+      },
+      {
+        "dict": [
+          {
+            "dict": [
+              {
+                "label": "Name",
+                "value": "Tsim Tsa Tui Hongkong Harvour View"
+              }
+            ],
+            "title": ""
+          }
+        ],
+        "title": "Place"
+      }
+    ],
+    "fbid": "165486882489146"
+  },
+  {
+    "media": [
+      
+    ],
+    "label_values": [
+      {
+        "label": "Visit time",
+        "timestamp_value": 1636312328
+      },
+      {
+        "dict": [
+          {
+            "dict": [
+              {
+                "label": "Name",
+                "value": "Bath Riverside"
+              }
+            ],
+            "title": ""
+          }
+        ],
+        "title": "Place"
+      }
+    ],
+    "fbid": "137340651970436"
+  },
+  {
+    "media": [
+      
+    ],
+    "label_values": [
+      {
+        "label": "Visit time",
+        "timestamp_value": 1631544159
+      },
+      {
+        "dict": [
+          {
+            "dict": [
+              {
+                "label": "Name",
+                "value": "Tamar Seaside"
+              }
+            ],
+            "title": ""
+          }
+        ],
+        "title": "Place"
+      }
+    ],
+    "fbid": "125055256532309"
+  },
+  {
+    "media": [
+      
+    ],
+    "label_values": [
+      {
+        "label": "Visit time",
+        "timestamp_value": 1630341221
+      },
+      {
+        "dict": [
+          {
+            "dict": [
+              {
+                "label": "Name",
+                "value": "Tamar Park, Tamar, Hong Kong 香港添馬添馬公園"
+              }
+            ],
+            "title": ""
+          }
+        ],
+        "title": "Place"
+      }
+    ],
+    "fbid": "121785266859308"
+  },
+  {
+    "media": [
+      
+    ],
+    "label_values": [
+      {
+        "label": "Visit time",
+        "timestamp_value": 1628452337
+      },
+      {
+        "dict": [
+          {
+            "dict": [
+              {
+                "label": "Name",
+                "value": "Causeway Bay"
+              }
+            ],
+            "title": ""
+          }
+        ],
+        "title": "Place"
+      }
+    ],
+    "fbid": "115458274158674"
+  },
+  {
+    "media": [
+      
+    ],
+    "label_values": [
+      {
+        "label": "Visit time",
+        "timestamp_value": 1627815842
+      },
+      {
+        "dict": [
+          {
+            "dict": [
+              {
+                "label": "Name",
+                "value": "Win Guide Limited 穎佳"
+              }
+            ],
+            "title": ""
+          }
+        ],
+        "title": "Place"
+      }
+    ],
+    "fbid": "113345354369966"
+  },
+  {
+    "media": [
+      
+    ],
+    "label_values": [
+      {
+        "label": "Visit time",
+        "timestamp_value": 1627054268
+      },
+      {
+        "dict": [
+          {
+            "dict": [
+              {
+                "label": "Name",
+                "value": "Victoria Harbor, Hong Kong"
+              }
+            ],
+            "title": ""
+          }
+        ],
+        "title": "Place"
+      }
+    ],
+    "fbid": "110751387962696"
+  }
+]

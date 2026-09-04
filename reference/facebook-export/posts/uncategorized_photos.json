@@ -1,0 +1,70 @@
+{
+  "other_photos_v2": [
+    {
+      "uri": "this_profile's_activity_across_facebook/posts/media/your_posts/103463295358172.jpg",
+      "creation_timestamp": 1626375939,
+      "media_metadata": {
+        "photo_metadata": {
+          "exif_data": [
+            {
+              "upload_ip": "61.93.98.247",
+              "taken_timestamp": 1626375941
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uri": "this_profile's_activity_across_facebook/posts/media/your_posts/103974315307070.jpg",
+      "creation_timestamp": 1626426449,
+      "media_metadata": {
+        "photo_metadata": {
+          "exif_data": [
+            {
+              "upload_ip": "61.93.98.247"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uri": "this_profile's_activity_across_facebook/posts/media/your_posts/103974508640384.jpg",
+      "creation_timestamp": 1626426449,
+      "media_metadata": {
+        "photo_metadata": {
+          "exif_data": [
+            {
+              "upload_ip": "61.93.98.247"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uri": "this_profile's_activity_across_facebook/posts/media/your_posts/148165654221269.jpg",
+      "creation_timestamp": 1640558011,
+      "media_metadata": {
+        "photo_metadata": {
+          "exif_data": [
+            {
+              "upload_ip": "2a02:c7f:19a2:2400:95bf:2f3a:145c:dcd8"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uri": "this_profile's_activity_across_facebook/posts/media/your_posts/148165707554597.jpg",
+      "creation_timestamp": 1640558011,
+      "media_metadata": {
+        "photo_metadata": {
+          "exif_data": [
+            {
+              "upload_ip": "2a02:c7f:19a2:2400:95bf:2f3a:145c:dcd8"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

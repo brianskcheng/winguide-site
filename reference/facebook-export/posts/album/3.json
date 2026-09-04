@@ -1,0 +1,49 @@
+{
+  "name": "Profile pictures",
+  "photos": [
+    {
+      "uri": "this_profile's_activity_across_facebook/posts/media/Profilepictures_206387805066420/100680898969745.png",
+      "creation_timestamp": 1626079434,
+      "media_metadata": {
+        "photo_metadata": {
+          "exif_data": [
+            {
+              "taken_timestamp": 1626079436
+            }
+          ]
+        }
+      },
+      "title": "Profile pictures"
+    },
+    {
+      "uri": "this_profile's_activity_across_facebook/posts/media/Profilepictures_206387805066420/206387811733086.png",
+      "creation_timestamp": 1664245870,
+      "media_metadata": {
+        "photo_metadata": {
+          "exif_data": [
+            {
+              "taken_timestamp": 1664245873
+            }
+          ]
+        }
+      },
+      "title": "Profile pictures"
+    }
+  ],
+  "cover_photo": {
+    "uri": "this_profile's_activity_across_facebook/posts/media/Profilepictures_206387805066420/206387811733086.png",
+    "creation_timestamp": 1664245870,
+    "media_metadata": {
+      "photo_metadata": {
+        "exif_data": [
+          {
+            "taken_timestamp": 1664245873
+          }
+        ]
+      }
+    },
+    "title": "Profile pictures"
+  },
+  "last_modified_timestamp": 1664245873,
+  "description": ""
+}
