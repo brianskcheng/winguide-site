@@ -1,0 +1,19 @@
+{
+  "brand": { "en": "Win Guide Limited", "zh": "穎佳" },
+  "tagline": { "en": "Bespoke shirts, cut for you.", "zh": "度身訂造襯衫。" },
+  "fabrics": {
+    "en": "Fabric names and mill photos sit in this slot until the owner pack arrives.",
+    "zh": "布料名稱與廠方相片放於此欄，待東主素材到齊後替換。"
+  },
+  "process": [
+    { "en": "Measure", "zh": "量度" },
+    { "en": "Choose cloth", "zh": "選布" },
+    { "en": "Fit", "zh": "試身" },
+    { "en": "Deliver", "zh": "交付" }
+  ],
+  "contact": { "whatsapp": "", "phone": "", "address": "Hong Kong" },
+  "permissionNote": {
+    "en": "Photographs and long copy are placeholders until the owner supplies licensed assets.",
+    "zh": "相片與長文案為暫代，待東主提供授權素材後替換。"
+  }
+}
