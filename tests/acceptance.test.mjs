@@ -97,11 +97,18 @@ test("no emoji in content", () => {
 test("six case studies with unique photos and no empty specs", () => {
   const content = JSON.parse(read("content.json"));
   assert.equal(content.shirts.length, 6);
+  const photoDir = join(ROOT, "assets/photos");
   for (const s of content.shirts) {
-    assert.ok(s.photos.length >= 1 && s.photos.length <= 3, s.id);
+    assert.ok(s.photos.length >= 3 && s.photos.length <= 8, s.id);
+    const srcs = s.photos.map((p) => p.src.replace(/\\/g, "/"));
+    assert.equal(new Set(srcs).size, srcs.length, s.id);
     for (const p of s.photos) {
       assert.ok(existsSync(join(ROOT, p.src)), p.src);
       assert.ok(p.caption.en && p.caption.zh && p.caption.en !== p.caption.zh, p.src);
+    }
+    const disk = readdirSync(photoDir).filter((n) => n.startsWith(`${s.id}-`) && n.endsWith("-720.webp"));
+    for (const name of disk) {
+      assert.ok(srcs.includes(`assets/photos/${name}`), `${s.id} missing ${name}`);
     }
     for (const sp of s.specs) {
       assert.ok(sp.en && sp.zh, `${s.id} empty spec`);
@@ -189,18 +196,30 @@ test("why sells four reasons and value is not repeated downstream", () => {
 });
 
 test("no duplicate src or caption among photos", () => {
-  const photos = walkPhotos(JSON.parse(read("content.json")));
+  const content = JSON.parse(read("content.json"));
+  const photos = walkPhotos(content);
+  const shirtSrcs = new Set(content.shirts.flatMap((s) => s.photos.map((p) => p.src)));
   const srcs = photos.map((p) => p.src);
-  const caps = photos.map((p) => p.caption.en);
-  const dupSrc = srcs.filter((s, i) => srcs.indexOf(s) !== i);
-  const dupCap = caps.filter((s, i) => caps.indexOf(s) !== i);
-  assert.equal(dupSrc.length, 0, dupSrc.join(", "));
+  const dupSrc = [...new Set(srcs.filter((s, i) => srcs.indexOf(s) !== i))];
+  for (const src of dupSrc) {
+    const cover = content.cover.sets.flat().some((p) => p.src === src);
+    const shirt = shirtSrcs.has(src);
+    const why = content.why.some((w) => w.photo?.src === src);
+    assert.ok(shirt && (cover || why) && !(cover && why), `unexpected duplicate ${src}`);
+  }
+  const capBySrc = new Map();
+  for (const p of photos) {
+    if (!capBySrc.has(p.src)) capBySrc.set(p.src, p.caption.en);
+    else assert.equal(capBySrc.get(p.src), p.caption.en, p.src);
+  }
+  const uniqueCaps = [...capBySrc.values()];
+  const dupCap = uniqueCaps.filter((s, i) => uniqueCaps.indexOf(s) !== i);
   assert.equal(dupCap.length, 0, dupCap.join(" | "));
 });
 
 test("every photo has dimensions, lqip and webp derivatives", () => {
   const photos = walkPhotos(JSON.parse(read("content.json")));
-    assert.ok(photos.length >= 20 && photos.length <= 50, `count ${photos.length}`);
+    assert.ok(photos.length >= 20 && photos.length <= 70, `count ${photos.length}`);
   for (const p of photos) {
     assert.ok(p.w > 0 && p.h > 0, p.src);
     assert.ok(p.lqip && p.lqip.startsWith("data:image/webp"), p.src);
@@ -223,14 +242,20 @@ test("photo payload stays under 6 MB", () => {
   assert.ok(bytes < 6 * 1024 * 1024, `photos ${(bytes / 1024 / 1024).toFixed(1)} MB`);
 });
 
-test("image rules have no borders, cover tabs numbered, photos not cropped", () => {
+test("image rules have no borders, cover fills even tiles, body photos not cropped", () => {
   const css = read("css/site.css");
+  const frame = css.match(/\.cover__frame\s*\{[^}]+\}/)?.[0] || "";
+  const frameImg = css.match(/\.cover__frame img\s*\{[^}]+\}/)?.[0] || "";
+  const media = css.match(/\.media\s*\{[^}]+\}/)?.[0] || "";
   assert.equal((css.match(/img[^}]*border:/g) || []).length, 0);
-  assert.match(css, /\.media/);
-  assert.match(css, /\.media\s*\{[\s\S]*object-fit:\s*contain/);
-  assert.match(css, /\.cover__frame img\s*\{[\s\S]*object-fit:\s*contain/);
+  assert.match(css, /\.cover\s*\{[\s\S]*minmax\(0,\s*1fr\)/);
+  assert.match(frame, /overflow:\s*hidden/);
+  assert.match(frameImg, /object-fit:\s*cover/);
+  assert.match(media, /object-fit:\s*contain/);
   assert.equal((css.match(/\.media\s*\{[^}]*object-fit:\s*cover/g) || []).length, 0);
   assert.match(read("js/cover.js"), /textContent = String\(i \+ 1\)/);
+  assert.match(read("js/cover.js"), /dataset\.key/);
+  assert.match(read("js/cover.js"), /\.decode/);
   assert.match(read("js/home.js"), /srcset/);
   assert.match(read("js/home.js"), /fetchpriority/);
   assert.ok(!existsSync(join(ROOT, "js/gallery.js")));
@@ -249,6 +274,30 @@ test("photo captions stay in content for alt text but are not rendered", () => {
   assert.equal(html.includes("label-film"), false);
   assert.match(home, /step__n/);
   assert.equal(JSON.parse(read("content.json")).ui.film, undefined);
+});
+
+test("enquire buttons are short labels with details and the map spans both columns", () => {
+  const html = read("index.html");
+  const css = read("css/site.css");
+  const home = read("js/home.js");
+  const cta = JSON.parse(read("content.json")).cta;
+  assert.equal(cta.call.en, "Call");
+  assert.equal(cta.whatsapp.en, "WhatsApp");
+  assert.equal(cta.email.en, "Email");
+  assert.match(html, /btn__label/);
+  assert.match(html, /btn__meta/);
+  assert.match(home, /office-label/);
+  assert.match(home, /whatsapp-meta/);
+  assert.match(home, /email-label/);
+  assert.equal(home.includes("office.textContent"), false);
+  const visit = html.indexOf("contact__visit");
+  const reach = html.indexOf("contact__reach");
+  const map = html.indexOf("id=\"map-embed\"");
+  assert.ok(visit > 0 && reach > visit && map > reach, "map sits after visit and reach");
+  const visitBlock = html.slice(visit, reach);
+  assert.equal(visitBlock.includes("map-embed"), false);
+  assert.match(css, /\.map[\s\S]*grid-column:\s*1\s*\/\s*-1/);
+  assert.match(css, /\.map[\s\S]*min-height:\s*22rem/);
 });
 
 test("how-it-works and monogram photos are unique files", () => {
@@ -277,11 +326,19 @@ test("clicking a photo opens that photo's 1440 file, not the thumbnail or a neig
   assert.notEqual(hiRes(a), hiRes(b));
   assert.equal(hiRes(a), a.src.replace("-720.webp", "-1440.webp"));
   assert.match(read("js/zoom/index.js"), /removeAttribute\("srcset"\)/);
-  assert.match(read("js/cover.js"), /openZoom\(\{[\s\S]*photo/);
+  assert.match(read("js/zoom/index.js"), /zoom__nav--prev/);
+  assert.match(read("js/zoom/index.js"), /ArrowLeft/);
+  assert.match(read("js/zoom/index.js"), /e\.target === dialog/);
+  assert.match(read("js/cover.js"), /openZoom\(\{[\s\S]*photos: set/);
   assert.match(read("css/site.css"), /\.zoom::backdrop/);
+  assert.match(read("css/site.css"), /\.zoom__sheet/);
+  assert.match(read("css/site.css"), /object-fit:\s*contain/);
+  assert.match(read("css/site.css"), /body:has\(\.zoom\[open\]\)/);
   assert.equal((read("css/site.css").match(/box-shadow/g) || []).length, 0);
   assert.match(read("content.json"), /"zoomClose"/);
+  assert.match(read("content.json"), /"zoomPrev"/);
   assert.match(read("js/home.js"), /data-full/);
+  assert.match(read("js/home.js"), /photos,/);
 });
 
 test("theme toggle, form mount, and back to top exist", () => {

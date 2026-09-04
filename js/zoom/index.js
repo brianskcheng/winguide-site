@@ -14,9 +14,12 @@ export function hiRes(photo) {
 }
 
 let dialog;
+let sheet;
 let img;
 let stage;
 let closeBtn;
+let prevBtn;
+let nextBtn;
 let captionEl;
 let hintEl;
 let scale = 1;
@@ -30,6 +33,9 @@ let pointers = new Map();
 let pinch0 = 0;
 let scale0 = 1;
 let onClose = null;
+let gallery = [];
+let galleryIndex = 0;
+let lang = "en";
 
 function apply() {
   if (!img) return;
@@ -56,33 +62,91 @@ function close() {
   if (typeof cb === "function") cb();
 }
 
+function altOf(photo, fallback) {
+  const cap = photo?.caption;
+  if (cap && typeof cap === "object") return cap[lang] || cap.en || fallback || "";
+  if (typeof cap === "string" && cap) return cap;
+  return fallback || "";
+}
+
+function showCurrent() {
+  const photo = gallery[galleryIndex];
+  const full = photo ? hiRes(photo) : "";
+  if (!full) return;
+  resetView();
+  captionEl.textContent = "";
+  img.removeAttribute("srcset");
+  img.sizes = "100vw";
+  img.alt = altOf(photo, img.alt);
+  img.src = full;
+  const many = gallery.length > 1;
+  prevBtn.hidden = !many;
+  nextBtn.hidden = !many;
+  if (many) {
+    prefetchHi(gallery[(galleryIndex + 1) % gallery.length]);
+    prefetchHi(gallery[(galleryIndex - 1 + gallery.length) % gallery.length]);
+  }
+}
+
+function go(delta) {
+  if (gallery.length < 2) return;
+  galleryIndex = (galleryIndex + delta + gallery.length) % gallery.length;
+  showCurrent();
+}
+
 function ensure() {
   if (dialog) return;
   dialog = document.createElement("dialog");
   dialog.className = "zoom";
-  dialog.innerHTML = `<div class="zoom__bar">
-      <p class="caption zoom__hint"></p>
-      <button class="btn btn--ghost zoom__close" type="button"></button>
-    </div>
-    <div class="zoom__stage">
-      <img alt="" />
-    </div>
-    <p class="caption zoom__caption"></p>`;
+  dialog.innerHTML = `<div class="zoom__sheet">
+      <div class="zoom__bar">
+        <p class="caption zoom__hint"></p>
+        <button class="btn btn--ghost zoom__close" type="button"></button>
+      </div>
+      <div class="zoom__frame">
+        <button class="btn btn--ghost zoom__nav zoom__nav--prev" type="button"></button>
+        <div class="zoom__stage">
+          <img alt="" />
+        </div>
+        <button class="btn btn--ghost zoom__nav zoom__nav--next" type="button"></button>
+      </div>
+      <p class="caption zoom__caption"></p>
+    </div>`;
   document.body.appendChild(dialog);
+  sheet = dialog.querySelector(".zoom__sheet");
   stage = dialog.querySelector(".zoom__stage");
   img = stage.querySelector("img");
   closeBtn = dialog.querySelector(".zoom__close");
+  prevBtn = dialog.querySelector(".zoom__nav--prev");
+  nextBtn = dialog.querySelector(".zoom__nav--next");
   captionEl = dialog.querySelector(".zoom__caption");
   hintEl = dialog.querySelector(".zoom__hint");
   img.draggable = false;
 
   closeBtn.onclick = close;
+  prevBtn.onclick = (e) => {
+    e.stopPropagation();
+    go(-1);
+  };
+  nextBtn.onclick = (e) => {
+    e.stopPropagation();
+    go(1);
+  };
   dialog.addEventListener("cancel", (e) => {
     e.preventDefault();
     close();
   });
   dialog.addEventListener("click", (e) => {
-    if (e.target === dialog) close();
+    if (e.target === dialog || !sheet.contains(e.target)) close();
+  });
+  dialog.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      go(-1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      go(1);
+    }
   });
 
   stage.addEventListener("pointerdown", (e) => {
@@ -153,6 +217,10 @@ function ensure() {
       didDrag = false;
       return;
     }
+    if (e.target !== img) {
+      close();
+      return;
+    }
     if (scale > 1.01) {
       resetView();
     } else {
@@ -163,18 +231,28 @@ function ensure() {
 }
 
 export function openZoom(opts) {
-  const full = opts.photo ? hiRes(opts.photo) : opts.src;
-  if (!full) return;
   ensure();
-  resetView();
+  lang = opts.lang || "en";
   onClose = opts.onClose || null;
   closeBtn.textContent = opts.close || "Close";
   hintEl.textContent = opts.hint || "";
-  captionEl.textContent = "";
-  img.removeAttribute("srcset");
-  img.sizes = "100vw";
-  img.alt = opts.alt || "";
-  img.src = full;
+  prevBtn.textContent = opts.prev || "Previous";
+  nextBtn.textContent = opts.next || "Next";
+
+  if (opts.photos?.length) {
+    gallery = opts.photos;
+    galleryIndex = Number.isInteger(opts.index) ? opts.index : 0;
+  } else if (opts.photo) {
+    gallery = [opts.photo];
+    galleryIndex = 0;
+  } else if (opts.src) {
+    gallery = [{ src: opts.src }];
+    galleryIndex = 0;
+  } else {
+    return;
+  }
+  galleryIndex = ((galleryIndex % gallery.length) + gallery.length) % gallery.length;
+  showCurrent();
   if (!dialog.open) dialog.showModal();
   closeBtn.focus();
 }

@@ -37,7 +37,7 @@ node scripts/compress-videos.mjs
 
 ## Site
 
-Single page: hero (since 1960 and Made in Hong Kong above the tagline, plus slideshow), Why (four reasons to buy — first impression, fit, value, Hong Kong factory), six case studies, Clients, How it works, Contact. Photos show in full, with no captions underneath. Mill names and posted prices stay under How it works. Film gallery is gone; the client video stays with Testimonials. Enquire puts the address and map on one side and the call / WhatsApp / email buttons plus the form on the other. Lang and theme toggles are stored in the browser. After you scroll, a Back to top button returns you to the head of the page. Click a photo to open that picture’s high-res file and zoom.
+Single page: hero (since 1960 and Made in Hong Kong above the tagline, plus slideshow), Why (four reasons to buy — first impression, fit, value, Hong Kong factory), six case studies, Clients, How it works, Contact. The hero slideshow fills three even tiles. Elsewhere photos show in full, with no captions underneath. Mill names and posted prices stay under How it works. Film gallery is gone; the client video stays with Testimonials. Enquire puts the address on one side and Call / WhatsApp / Email (number or address under each label) on the other, with a full-width map below. Lang and theme toggles are stored in the browser. After you scroll, a Back to top button returns you to the head of the page. Click a photo to open that picture’s high-res file, fitted in full. Click the dimmed edge to close. Case studies have previous / next for the rest of that shirt’s photos.
 
 Enquire form posts to shirt@winguide.com.hk via Web3Forms once `enquiry.accessKey` is in `content.json`. Until then, call and WhatsApp carry the action.
 

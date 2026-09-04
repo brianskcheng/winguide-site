@@ -68,16 +68,30 @@ export function mountCover(root, sets, lang, t, labels = {}) {
     el.tabIndex = 0;
     el.setAttribute("aria-label", `${labels.open || "View larger"}: ${alt}`);
     const current = el.querySelector("img.is-on");
-    if (current && current.getAttribute("src") === photo.src) return;
+    if (current && current.dataset.key === photo.src) return;
+    const gen = (el._gen = (el._gen || 0) + 1);
     const img = document.createElement("img");
+    img.dataset.key = photo.src;
     applyImg(img, photo, alt, high);
-    el.appendChild(img);
-    requestAnimationFrame(() => {
-      img.className = "is-on";
-    });
-    if (current) {
-      current.classList.remove("is-on");
-      setTimeout(() => current.remove(), reduced() ? 0 : 800);
+    const reveal = () => {
+      if (el._gen !== gen) return;
+      el.appendChild(img);
+      requestAnimationFrame(() => img.classList.add("is-on"));
+      for (const old of [...el.querySelectorAll("img")]) {
+        if (old === img) continue;
+        old.classList.remove("is-on");
+        const drop = () => {
+          if (old.parentNode === el) old.remove();
+        };
+        if (reduced()) drop();
+        else setTimeout(drop, 800);
+      }
+    };
+    if (typeof img.decode === "function") img.decode().then(reveal, reveal);
+    else if (img.complete) reveal();
+    else {
+      img.addEventListener("load", reveal, { once: true });
+      img.addEventListener("error", reveal, { once: true });
     }
   }
 
@@ -86,12 +100,18 @@ export function mountCover(root, sets, lang, t, labels = {}) {
     if (!photo) return;
     zoomed = true;
     clearInterval(timer);
+    const set = sets[index] || [];
     openZoom({
+      photos: set,
+      index: Math.max(0, set.findIndex((p) => p.src === photo.src)),
       photo,
       alt: t(photo.caption, lang),
       caption: "",
+      lang,
       close: labels.close || "Close",
       hint: labels.hint || "",
+      prev: labels.prev || "Previous",
+      next: labels.next || "Next",
       onClose: () => {
         zoomed = false;
         arm();

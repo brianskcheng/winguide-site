@@ -463,15 +463,9 @@ const monograms = [
 
 const featured = FEATURED_IDS.map((id) => shirts.find((s) => s.id === id)).filter(Boolean);
 for (const s of featured) {
-  const remaining = s.photos.filter((p) => !claimed.has(p.src));
-  const primary =
-    remaining.find((p) => p.kind === "person") ||
-    remaining.find((p) => p.kind === "product") ||
-    remaining[0];
-  const extras = remaining.filter((p) => p !== primary).slice(0, 1);
-  const picked = [primary, ...extras].filter(Boolean);
-  for (const p of picked) claimed.add(p.src);
-  s.photos = picked;
+  const primary = s.photos.find((p) => p.kind === "person") || s.photos[0];
+  const rest = s.photos.filter((p) => p !== primary);
+  s.photos = [primary, ...rest].filter(Boolean);
 }
 
 const content = {
@@ -601,8 +595,9 @@ const content = {
     fallback: { en: "Call or WhatsApp us. The form will open once the inbox key is in place.", zh: "請致電或 WhatsApp。表格會在郵箱金鑰備妥後開放。" },
   },
   cta: {
-    call: { en: "Call the office", zh: "致電舖面" },
-    whatsapp: { en: "WhatsApp Eddie", zh: "WhatsApp 鄭董事" },
+    call: { en: "Call", zh: "致電" },
+    whatsapp: { en: "WhatsApp", zh: "WhatsApp" },
+    email: { en: "Email", zh: "電郵" },
     enquire: { en: "Enquire now", zh: "立即查詢" },
   },
   ui: {

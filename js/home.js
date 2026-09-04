@@ -113,19 +113,44 @@ function zoomLabels(lang) {
     close: t(data.ui.zoomClose, lang),
     open: t(data.ui.zoomOpen, lang),
     hint: t(data.ui.zoomHint, lang),
+    prev: t(data.ui.zoomPrev, lang),
+    next: t(data.ui.zoomNext, lang),
+    lang,
   };
+}
+
+function photoIndex(photos, el) {
+  const full = el.getAttribute("data-full");
+  const i = photos.findIndex((p) => hiRes(p) === full);
+  return i < 0 ? 0 : i;
 }
 
 function bindPhotoZoom(lang) {
   const labels = zoomLabels(lang);
+  document.querySelectorAll("[data-work-photos]").forEach((root) => {
+    const shirt = data.shirts.find((s) => s.id === root.getAttribute("data-work-photos"));
+    const photos = shirt?.photos || [];
+    const main = root.querySelector("figure img");
+    if (main) {
+      main.onclick = () => {
+        openZoom({
+          photos,
+          index: photoIndex(photos, main),
+          alt: main.alt,
+          caption: "",
+          ...labels,
+        });
+      };
+    }
+  });
   document.querySelectorAll("img.media--zoom[data-full]").forEach((el) => {
+    if (el.closest("[data-work-photos]")) return;
     el.onclick = () => {
       openZoom({
         src: el.getAttribute("data-full"),
         alt: el.alt,
         caption: "",
-        close: labels.close,
-        hint: labels.hint,
+        ...labels,
       });
     };
   });
@@ -220,13 +245,16 @@ function render(lang) {
 
   const office = document.getElementById("office");
   office.href = `tel:${data.visit.tel}`;
-  office.textContent = `${t(data.cta.call, lang)} · ${data.visit.office}`;
+  document.getElementById("office-label").textContent = t(data.cta.call, lang);
+  document.getElementById("office-meta").textContent = data.visit.office;
   const wa = document.getElementById("whatsapp");
   wa.href = `https://wa.me/${data.visit.whatsappTel.replace("+", "")}`;
-  wa.textContent = `${t(data.cta.whatsapp, lang)} · ${t(data.visit.whatsappName, lang)} ${data.visit.whatsapp}`;
+  document.getElementById("whatsapp-label").textContent = t(data.cta.whatsapp, lang);
+  document.getElementById("whatsapp-meta").textContent = `${t(data.visit.whatsappName, lang)} · ${data.visit.whatsapp}`;
   const mail = document.getElementById("email");
   mail.href = `mailto:${data.visit.email}`;
-  mail.textContent = data.visit.email;
+  document.getElementById("email-label").textContent = t(data.cta.email, lang);
+  document.getElementById("email-meta").textContent = data.visit.email;
   document.getElementById("map-link").href = data.visit.map;
   document.getElementById("map-link").textContent = t(data.ui.map, lang);
   document.getElementById("map-embed").src = data.visit.mapEmbed;

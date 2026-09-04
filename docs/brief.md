@@ -19,7 +19,7 @@ Bespoke tailor-made shirts. Hong Kong. 穎佳. Since 1960.
 
 ## Site
 
-One landing page, one `content.json`, one token file. Light paper field, warm dark toggle, Cormorant display, Inter body, one brass accent. Why is four reasons to buy (first impression, fit, value, Hong Kong factory). Six shirt case studies. Photos are trimmed WebP with LQIP; no photo is reused.
+One landing page, one `content.json`, one token file. Light paper field, warm dark toggle, Cormorant display, Inter body, one brass accent. Why is four reasons to buy (first impression, fit, value, Hong Kong factory). Six shirt case studies. Hero triptych fills even tiles; other photos stay uncropped. Photos are trimmed WebP with LQIP; no photo is reused.
 
 ## Out of scope
 
