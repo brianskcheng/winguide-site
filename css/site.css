@@ -1,7 +1,7 @@
 @import url("./tokens.css");
 
 * { box-sizing: border-box; }
-html { font-size: 16px; scroll-behavior: smooth; }
+html { font-size: 16px; scroll-behavior: smooth; scroll-padding-top: var(--nav-height); }
 html, body { margin: 0; background: var(--bg); color: var(--text); }
 body {
   font-family: var(--font-body);
@@ -87,6 +87,7 @@ body:has(.zoom[open]) .to-top { opacity: 0; pointer-events: none; }
 
 .wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--space-md); }
 .bleed { width: 100%; }
+.hero, .section { scroll-margin-top: var(--nav-height); }
 .section { padding-top: var(--space-2xl); padding-bottom: var(--space-lg); }
 .section--alt { background: var(--bg-alt); }
 
@@ -98,6 +99,7 @@ body:has(.zoom[open]) .to-top { opacity: 0; pointer-events: none; }
   gap: var(--space-lg);
   align-items: center;
 }
+.hero > * { min-width: 0; }
 .hero__copy .lede { margin-bottom: var(--space-md); }
 .hero__lockup {
   margin: 0 0 var(--space-md);
@@ -148,7 +150,7 @@ html[lang="zh-Hant"] .hero__copy .lede { margin-bottom: var(--space-lg); }
   font-size: var(--font-size-hero);
   margin: 0 0 var(--space-sm);
 }
-h1.display { white-space: pre-line; }
+h1.display { white-space: pre-line; overflow-wrap: break-word; }
 h2.display { font-size: var(--font-size-3xl); }
 h3, .card__title {
   font-family: var(--font-display);
@@ -568,6 +570,7 @@ h3, .card__title {
 }
 
 @media (max-width: 768px) {
+  :root { --nav-height: 8.25rem; }
   .hero, .why, .why__item, .work-item, .band, .band--mono, .clips, .steps, .mills, .tiers, .contact, .swatches {
     grid-template-columns: 1fr;
   }

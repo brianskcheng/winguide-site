@@ -4,7 +4,7 @@ Bespoke shirts, Hong Kong, since 1960. One bilingual landing page (English and T
 
 **Live:** https://brianskcheng.github.io/winguide-site/
 
-Style: [docs/STYLE.md](docs/STYLE.md) and [styleguide.html](styleguide.html). Tokens in `css/tokens.css` only. The header and footer show the shirt-collar SVG mark beside the wordmark and company line. Chinese uses more line spacing than English so the two scripts match.
+Style: [docs/STYLE.md](docs/STYLE.md) and [styleguide.html](styleguide.html). Tokens in `css/tokens.css` only. The header and footer show the shirt-collar SVG mark beside the wordmark and company line. On phones the header wraps to two rows and the page offset follows that height, so Since 1960 stays visible. Chinese uses more line spacing than English so the two scripts match.
 
 ## Preview
 

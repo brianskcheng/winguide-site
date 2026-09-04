@@ -34,7 +34,7 @@ Accent is for links, focus rings, and the one primary button. No extra colour. N
 
 ## Layout
 
-60px fixed nav, 1140px cap, section padding 3–4.5rem, no radius, no shadow, 1px hairlines, 0.3s ease. After the first scroll, a ghost **Back to top** control sits bottom-right; it uses the same chrome as Dark/Light.
+60px fixed nav on desktop. On phones the bar wraps to two rows (wordmark + tools, then links); `--nav-height` follows the real bar so **Since 1960** and section titles are not covered. 1140px cap, section padding 3–4.5rem, no radius, no shadow, 1px hairlines, 0.3s ease. After the first scroll, a ghost **Back to top** control sits bottom-right; it uses the same chrome as Dark/Light.
 
 Hero is one band: copy left, triptych right. On phones it stacks so the headline and the first slide are both on screen. Cover, shop and monograms fill a shared frame (`object-fit: cover`) so mixed shots sit even. Why shows the full photo (`object-fit: contain`). Work’s gallery stage is locked to `--img-max-h` so chevrons stay put. Photos sit in that box in proportion (`object-fit: contain`) so full portraits show. How it works also fills even frames. The shop pair is labelled Hong Kong factory (left) and Hong Kong storefront (right). Other photos have no captions; alt text stays in `content.json`. The lightbox still shows the full photo (`object-fit: contain`).
 

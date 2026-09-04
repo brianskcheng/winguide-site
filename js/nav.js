@@ -1,7 +1,24 @@
+function navHeightPx(nav) {
+  return nav ? Math.ceil(nav.getBoundingClientRect().height) : 60;
+}
+
+function syncNavOffset(nav) {
+  const h = navHeightPx(nav);
+  if (h > 0) document.documentElement.style.setProperty("--nav-height", `${h}px`);
+  return h;
+}
+
 export function bindNav() {
+  const nav = document.querySelector(".nav");
   const links = [...document.querySelectorAll(".nav__links a")];
   const ids = links.map((a) => a.getAttribute("href")).filter((h) => h && h.startsWith("#"));
   const sections = ids.map((h) => document.querySelector(h)).filter(Boolean);
+
+  const sync = () => syncNavOffset(nav);
+  sync();
+  if (nav && typeof ResizeObserver !== "undefined") new ResizeObserver(sync).observe(nav);
+  window.addEventListener("load", sync);
+  if (document.fonts?.ready) document.fonts.ready.then(sync);
 
   for (const a of links) {
     a.addEventListener("click", (e) => {
@@ -16,7 +33,7 @@ export function bindNav() {
   }
 
   const spy = () => {
-    const y = window.scrollY + 80;
+    const y = window.scrollY + navHeightPx(nav) + 8;
     let on = null;
     for (const s of sections) {
       if (s.offsetTop <= y) on = s;

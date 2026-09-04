@@ -653,6 +653,18 @@ test("theme toggle, form mount, and back to top exist", () => {
   assert.match(read("content.json"), /"toTop"/);
 });
 
+test("phone nav offset leaves Since 1960 and section titles clear of the bar", () => {
+  const css = read("css/site.css");
+  assert.match(css, /scroll-padding-top:\s*var\(--nav-height\)/);
+  assert.match(css, /scroll-margin-top:\s*var\(--nav-height\)/);
+  assert.match(css, /--nav-height:\s*8\.25rem/);
+  assert.match(css, /\.hero\s*>\s\*\s*\{\s*min-width:\s*0/);
+  assert.match(read("js/nav.js"), /ResizeObserver/);
+  assert.match(read("js/nav.js"), /--nav-height/);
+  assert.match(read("index.html"), /id="since"/);
+  assert.match(css, /\.hero__since/);
+});
+
 test("back to top stays hidden until the page is scrolled", async () => {
   const { isPastFold, SHOW_AFTER } = await import("../js/back-to-top/index.js");
   assert.equal(isPastFold(0), false);
