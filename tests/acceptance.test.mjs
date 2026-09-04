@@ -9,11 +9,25 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
 
+function walkPhotos(node, acc = []) {
+  if (!node || typeof node !== "object") return acc;
+  if (Array.isArray(node)) {
+    for (const x of node) walkPhotos(x, acc);
+    return acc;
+  }
+  if (typeof node.src === "string" && /assets\/photos\//.test(node.src) && node.caption) acc.push(node);
+  for (const v of Object.values(node)) walkPhotos(v, acc);
+  return acc;
+}
+
 test("tokens define light default and dark theme", () => {
   const tokens = read("css/tokens.css");
   assert.match(tokens, /--accent:\s*#8c6a3d/);
   assert.match(tokens, /\[data-theme="dark"\]/);
   assert.match(tokens, /--accent:\s*#c2a06a/);
+  assert.match(tokens, /clamp\(2rem/);
+  assert.match(tokens, /--max-width:\s*1140px/);
+  assert.match(tokens, /--img-max-h/);
   const hex = read("css/site.css").match(/#[0-9a-fA-F]{3,8}/g) || [];
   assert.equal(hex.length, 0, `hex in site.css: ${hex}`);
 });
@@ -72,22 +86,19 @@ test("no emoji in content", () => {
   assert.equal(EMOJI.test(read("content.json")), false);
 });
 
-test("catalogue has 13+ designs, photos with captions, no empty specs", () => {
+test("six case studies with unique photos and no empty specs", () => {
   const content = JSON.parse(read("content.json"));
-  assert.ok(content.shirts.length >= 13);
-  let photos = 0;
+  assert.equal(content.shirts.length, 6);
   for (const s of content.shirts) {
-    assert.ok(s.photos.length >= 1, s.id);
+    assert.ok(s.photos.length >= 1 && s.photos.length <= 3, s.id);
     for (const p of s.photos) {
       assert.ok(existsSync(join(ROOT, p.src)), p.src);
       assert.ok(p.caption.en && p.caption.zh && p.caption.en !== p.caption.zh, p.src);
-      photos += 1;
     }
     for (const sp of s.specs) {
       assert.ok(sp.en && sp.zh, `${s.id} empty spec`);
     }
   }
-  assert.ok(photos >= 70, `photos ${photos}`);
 });
 
 test("hours, both office numbers, WhatsApp, email", () => {
@@ -122,13 +133,61 @@ test("three unique clips under 5 MB with posters", () => {
   assert.ok(!existsSync(join(ROOT, "assets/video/clip-1.mp4")));
 });
 
-test("cover has four trios and why/process have photos", () => {
+test("cover has four trios, why has four, process has photos", () => {
   const c = JSON.parse(read("content.json"));
   assert.equal(c.cover.sets.length, 4);
   for (const set of c.cover.sets) assert.equal(set.length, 3);
-  assert.equal(c.why.length, 6);
+  assert.equal(c.why.length, 4);
   for (const w of c.why) assert.ok(w.photo?.src);
   for (const p of c.process) assert.ok(p.photo?.src);
+  assert.equal((c.monograms || []).length, 3);
+  assert.equal((c.workshop || []).length, 1);
+  assert.equal((c.storefront || []).length, 1);
+});
+
+test("no duplicate src or caption among photos", () => {
+  const photos = walkPhotos(JSON.parse(read("content.json")));
+  const srcs = photos.map((p) => p.src);
+  const caps = photos.map((p) => p.caption.en);
+  const dupSrc = srcs.filter((s, i) => srcs.indexOf(s) !== i);
+  const dupCap = caps.filter((s, i) => caps.indexOf(s) !== i);
+  assert.equal(dupSrc.length, 0, dupSrc.join(", "));
+  assert.equal(dupCap.length, 0, dupCap.join(" | "));
+});
+
+test("every photo has dimensions, lqip and webp derivatives", () => {
+  const photos = walkPhotos(JSON.parse(read("content.json")));
+    assert.ok(photos.length >= 20 && photos.length <= 50, `count ${photos.length}`);
+  for (const p of photos) {
+    assert.ok(p.w > 0 && p.h > 0, p.src);
+    assert.ok(p.lqip && p.lqip.startsWith("data:image/webp"), p.src);
+    assert.ok(p.srcset && p.srcset.includes("720w") && p.srcset.includes("1440w"), p.src);
+    assert.match(p.src, /\.webp$/);
+    for (const part of p.srcset.split(",")) {
+      const file = part.trim().split(/\s+/)[0];
+      assert.ok(existsSync(join(ROOT, file)), file);
+    }
+  }
+});
+
+test("photo payload stays under 6 MB", () => {
+  const dir = join(ROOT, "assets/photos");
+  let bytes = 0;
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isFile() && name !== "manifest.json") bytes += statSync(p).size;
+  }
+  assert.ok(bytes < 6 * 1024 * 1024, `photos ${(bytes / 1024 / 1024).toFixed(1)} MB`);
+});
+
+test("image rules have no borders and cover tabs are numbered", () => {
+  const css = read("css/site.css");
+  assert.equal((css.match(/img[^}]*border:/g) || []).length, 0);
+  assert.match(css, /\.media/);
+  assert.match(read("js/cover.js"), /textContent = String\(i \+ 1\)/);
+  assert.match(read("js/home.js"), /srcset/);
+  assert.match(read("js/home.js"), /fetchpriority/);
+  assert.ok(!existsSync(join(ROOT, "js/gallery.js")));
 });
 
 test("theme toggle and form mount exist", () => {

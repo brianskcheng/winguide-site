@@ -1,6 +1,6 @@
 # Next
 
-Done: image-led single page, light/dark, triptych cover, captioned galleries, hours, WhatsApp, enquiry stub, Pages deploy of this pass.
+Done: compact image-led page, six case studies, trimmed WebP photos, numbered cover tabs, light/dark, hours, WhatsApp, enquiry stub, Pages deploy.
 
 Still later, when you ask:
 

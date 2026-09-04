@@ -15,26 +15,27 @@
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
-  --font-size-lg: 1.125rem;
-  --font-size-xl: 1.5rem;
-  --font-size-2xl: 2rem;
-  --font-size-3xl: 2.75rem;
-  --font-size-hero: 3.5rem;
+  --font-size-lg: 1.0625rem;
+  --font-size-xl: 1.35rem;
+  --font-size-2xl: 1.75rem;
+  --font-size-3xl: 2.25rem;
+  --font-size-hero: clamp(2rem, 4.2vw, 3.25rem);
 
   --leading-tight: 1.2;
-  --leading-body: 1.7;
+  --leading-body: 1.6;
   --tracking-display: -0.01em;
   --tracking-label: 0.12em;
 
   --space-xs: 0.5rem;
-  --space-sm: 1rem;
-  --space-md: 1.5rem;
-  --space-lg: 2.5rem;
-  --space-xl: 4rem;
-  --space-2xl: 6rem;
+  --space-sm: 0.85rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
 
   --nav-height: 60px;
-  --max-width: 1200px;
+  --max-width: 1140px;
+  --img-max-h: min(52vh, 28rem);
   --radius: 0;
   --hairline: 1px;
   --transition: 0.3s ease;

@@ -6,9 +6,36 @@ function phone() {
   return window.matchMedia("(max-width: 768px)").matches;
 }
 
+function applyImg(img, photo, alt, high) {
+  img.src = photo.src;
+  if (photo.srcset) img.srcset = photo.srcset;
+  img.sizes = phone() ? "100vw" : "33vw";
+  img.alt = alt;
+  img.width = photo.w || 720;
+  img.height = photo.h || 480;
+  img.decoding = "async";
+  if (high) {
+    img.loading = "eager";
+    img.fetchPriority = "high";
+  } else {
+    img.loading = "lazy";
+  }
+}
+
+function prefetch(photo) {
+  if (!photo?.src) return;
+  const img = new Image();
+  if (photo.srcset) img.srcset = photo.srcset;
+  img.src = photo.src;
+}
+
 export function mountCover(root, sets, lang, t) {
   if (!root || !sets?.length) return;
+  const host = root.parentElement || root;
+  host.querySelector(".cover__nav")?.remove();
+  host.querySelector(".cover__caption")?.remove();
   root.innerHTML = "";
+
   const frames = [0, 1, 2].map(() => {
     const el = document.createElement("div");
     el.className = "cover__frame";
@@ -29,27 +56,21 @@ export function mountCover(root, sets, lang, t) {
   dots.className = "cover__dots";
   nav.append(prev, dots, next);
   const caption = document.createElement("p");
-  caption.className = "caption";
+  caption.className = "caption cover__caption";
   caption.setAttribute("aria-live", "polite");
   root.after(nav);
   nav.after(caption);
 
-  const flat = sets.flat();
   let index = 0;
   let timer = 0;
 
-  function count() {
-    return phone() ? flat.length : sets.length;
-  }
-
-  function show(el, src, alt) {
+  function show(el, photo, alt, high) {
+    if (!photo) return;
+    if (photo.lqip) el.style.backgroundImage = `url("${photo.lqip}")`;
     const current = el.querySelector("img.is-on");
-    if (current && current.getAttribute("src") === src) return;
+    if (current && current.getAttribute("src") === photo.src) return;
     const img = document.createElement("img");
-    img.src = src;
-    img.alt = alt;
-    img.width = 800;
-    img.height = 1000;
+    applyImg(img, photo, alt, high);
     el.appendChild(img);
     requestAnimationFrame(() => {
       img.className = "is-on";
@@ -61,13 +82,14 @@ export function mountCover(root, sets, lang, t) {
   }
 
   function paint() {
-    const n = count();
+    const n = sets.length;
     index = ((index % n) + n) % n;
     dots.innerHTML = "";
     for (let i = 0; i < n; i += 1) {
       const d = document.createElement("button");
       d.className = "dot" + (i === index ? " is-on" : "");
       d.type = "button";
+      d.textContent = String(i + 1);
       d.setAttribute("aria-label", String(i + 1));
       d.onclick = () => {
         index = i;
@@ -76,15 +98,17 @@ export function mountCover(root, sets, lang, t) {
       };
       dots.appendChild(d);
     }
+    const set = sets[index];
     if (phone()) {
-      const photo = flat[index];
-      show(frames[0], photo.src, t(photo.caption, lang));
-      caption.textContent = t(photo.caption, lang);
+      show(frames[0], set[0], t(set[0].caption, lang), index === 0);
+      caption.textContent = t(set[0].caption, lang);
     } else {
-      const set = sets[index];
-      set.forEach((photo, i) => show(frames[i], photo.src, t(photo.caption, lang)));
+      set.forEach((photo, i) => show(frames[i], photo, t(photo.caption, lang), index === 0 && i === 0));
       caption.textContent = set.map((p) => t(p.caption, lang)).join(" · ");
     }
+    const nxt = sets[(index + 1) % n];
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
+    idle(() => nxt.forEach(prefetch));
   }
 
   function go(d) {

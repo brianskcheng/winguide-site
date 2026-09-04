@@ -19,7 +19,7 @@ Bespoke tailor-made shirts. Hong Kong. 穎佳. Since 1960.
 
 ## Site
 
-One landing page, one `content.json`, one token file. Light paper field, warm dark toggle, Cormorant display, Inter body, one brass accent.
+One landing page, one `content.json`, one token file. Light paper field, warm dark toggle, Cormorant display, Inter body, one brass accent. Six shirt case studies. Photos are trimmed WebP with LQIP; no photo is reused.
 
 ## Out of scope
 

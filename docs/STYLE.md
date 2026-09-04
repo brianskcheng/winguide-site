@@ -1,6 +1,6 @@
 # Win Guide style reference
 
-Source: Facebook export (logo, woven labels, product photos, post format) plus Joyce portfolio restraint. Tokens live in `css/tokens.css`. Preview: `styleguide.html`. Light is the default; dark is a toggle.
+Source: Facebook export (logo, woven labels, product photos, post format) plus menswear e-commerce proportions (Luca Faloni / Charles Tyrwhitt). Tokens live in `css/tokens.css`. Preview: `styleguide.html`. Light is the default; dark is a toggle.
 
 ## Identity
 
@@ -27,29 +27,41 @@ Accent is for links, focus rings, and the one primary button. No extra colour. N
 - Display: Cormorant Garamond 500, small-caps on wordmark and section labels.
 - Body: Inter 300 / 400.
 - CJK: Noto Serif TC / Noto Sans TC, then system Traditional Chinese.
-- Headings: tracking `-0.01em`, leading 1.2.
+- Hero: `clamp(2rem, 4.2vw, 3.25rem)`.
+- Section titles: 2.25rem. Card titles: 1.35rem.
 - Labels / nav: uppercase, tracking `0.12em`, Inter 400.
-- Body leading 1.7.
+- Body leading 1.6.
 
 ## Layout
 
-Joyce rules: 60px fixed nav, 1200px cap, section padding 4–6rem, no radius, no shadow, 1px hairlines, 0.3s ease, image hover scale 1.02.
+60px fixed nav, 1140px cap, section padding 3–4.5rem, no radius, no shadow, 1px hairlines, 0.3s ease.
 
-- Product cards and cover frames: 4 / 5.
+Hero is one band: copy left, triptych right. On phones it stacks so the headline and the first slide are both on screen.
+
+- Cover frames: 3 / 2, edge to edge, numbered tabs 1–4. One portrait on phones.
+- Work and Why: one image, text on the other side, alternating.
 - Clips: 16 / 9.
-- Grids: 3 columns desktop, 1 column under 768px.
-- Cover: three portraits as a set; one portrait on phones.
+- Monograms: square box, `object-fit: contain`, so the full stitch reads.
+- `--img-max-h: min(52vh, 28rem)` so no image owns the viewport.
+- Cover tabs are numbered 1–4, not dots.
+
+## Images
+
+No CSS border on photos. White padding is trimmed in `scripts/optimise-images.mjs` before encode.
+
+Pipeline: detect white bars on a 160px probe → crop → WebP at 720w and 1440w → 24px LQIP data URI. Each photo in `content.json` carries `src`, `srcset`, `w`, `h`, `bucket` (`1/1`, `4/5`, `3/2`), and `lqip`.
+
+A photo is claimed once. Cover, Why, process, shirts, shop and monograms share one pool. Duplicate `src` or `caption.en` fails the build.
+
+Show six shirt case studies, not the full catalogue.
 
 ## Page order
 
-Hero (type) → cover slideshow → Why → The work → Testimonials → How it works → Contact us now.
-
-## Photos
-
-Every text block has image support. Every image has a bilingual caption. Product shots sit on `--bg` or their original ground. Do not recolour. Store interior lives in How it works.
+Hero (copy + slideshow) → Why → The work → Testimonials → How it works → Contact us now.
 
 ## Do / do not
 
 Do reuse tokens. Do keep one brass accent.
 Do not invent hex colours outside `tokens.css`.
 Do not add a second modal shell, drop shadows, or rounded cards.
+Do not reuse a photo in two slots.

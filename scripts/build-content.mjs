@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-import { copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
-import { CAPTIONS, INFOCARDS, LOGO_GRAPHICS, captionFor } from "./captions.mjs";
+import { INFOCARDS, LOGO_GRAPHICS, captionFor } from "./captions.mjs";
+import { optimisePhoto, sweepOrphans, writeManifest } from "./optimise-images.mjs";
 
 const REF = "reference/facebook-export";
 const PHOTO_DIR = "assets/photos";
@@ -318,6 +319,15 @@ function take(src, destName, originalName) {
   return obj;
 }
 
+const FEATURED_IDS = [
+  "vivid-violet",
+  "diamond-indigo",
+  "white-daphne",
+  "timeless-azure",
+  "persian-pink",
+  "actual-checkered-monochrome",
+];
+
 const shirts = [];
 let testimonial = {
   name: { en: "Raymond Wong", zh: "黃偉文" },
@@ -378,83 +388,91 @@ const extraRoots = [
   join(REF, "posts/media/Mobileuploads_206387808399753"),
 ];
 
-const workshop = [];
-const storefront = [];
-const monograms = [];
-
 for (const dir of extraRoots) {
   if (!existsSync(dir)) continue;
   for (const name of readdirSync(dir)) {
     if (!/\.(jpg|jpeg|png)$/i.test(name)) continue;
     if (INFOCARDS.has(name) || LOGO_GRAPHICS.has(name)) continue;
     if (seenOriginal.has(name)) continue;
-    const cap = captionFor(name);
-    const obj = take(join(dir, name), `extra-${name}`, name);
-    if (!obj) continue;
-    if (cap.kind === "workshop") workshop.push(obj);
-    else if (cap.kind === "storefront") storefront.push(obj);
-    else if (/MIRROR|ERROR/.test(cap.en)) monograms.push(obj);
+    take(join(dir, name), `extra-${name}`, name);
   }
-}
-
-const usedSrc = new Set(shirts.flatMap((s) => s.photos.map((p) => p.src)));
-for (const p of copied.values()) {
-  if (usedSrc.has(p.src)) continue;
-  if (p.kind === "workshop" && !workshop.includes(p)) workshop.push(p);
-  else if (p.kind === "storefront" && !storefront.includes(p)) storefront.push(p);
-  else if (/MIRROR|ERROR/.test(p.caption.en) && !monograms.includes(p)) monograms.push(p);
 }
 
 const logoSrc = join(REF, "posts/media/Profilepictures_206387805066420/206387811733086.png");
 if (existsSync(logoSrc)) copyFileSync(logoSrc, join(BRAND_DIR, "logo.png"));
 
-function findByCaption(re) {
-  return [...copied.values()].find((p) => re.test(p.caption.en)) || null;
+const claimed = new Set();
+function claim(pred, label) {
+  const hit = [...copied.values()].find((p) => !claimed.has(p.src) && pred(p));
+  if (!hit) {
+    console.warn(`unclaimed slot: ${label}`);
+    return null;
+  }
+  claimed.add(hit.src);
+  return hit;
 }
-function findByKind(kind, re) {
-  return [...copied.values()].find((p) => p.kind === kind && (!re || re.test(p.caption.en))) || [...copied.values()].find((p) => p.kind === kind) || shirts[0]?.photos[0];
+function claimCaption(re, label) {
+  return claim((p) => re.test(p.caption.en), label);
 }
 
-const coverPeople = [...copied.values()].filter((p) => p.kind === "person");
 const trio = (a, b, c) => [a, b, c].filter(Boolean);
 const coverSets = [
   trio(
-    coverPeople.find((p) => /purple-and-white striped shirt on a stone/i.test(p.caption.en)),
-    coverPeople.find((p) => /looking to camera/i.test(p.caption.en)),
-    coverPeople.find((p) => /pleated skirt, park bench/i.test(p.caption.en))
+    claimCaption(/purple-and-white striped shirt on a stone/i, "cover-1a"),
+    claimCaption(/looking to camera/i, "cover-1b"),
+    claimCaption(/pleated skirt, park bench/i, "cover-1c")
   ),
   trio(
-    coverPeople.find((p) => /waterfront promenade/i.test(p.caption.en)),
-    coverPeople.find((p) => /Light pink shirt with contrast/i.test(p.caption.en)),
-    coverPeople.find((p) => /corrugated wall/i.test(p.caption.en))
+    claimCaption(/waterfront promenade/i, "cover-2a"),
+    claimCaption(/Light pink shirt with contrast/i, "cover-2b"),
+    claimCaption(/corrugated wall/i, "cover-2c")
   ),
   trio(
-    coverPeople.find((p) => /R\. Chung/i.test(p.caption.en)),
-    coverPeople.find((p) => /escalator/i.test(p.caption.en)),
-    coverPeople.find((p) => /golden hour/i.test(p.caption.en))
+    claimCaption(/R\. Chung/i, "cover-3a"),
+    claimCaption(/escalator/i, "cover-3b"),
+    claimCaption(/golden hour/i, "cover-3c")
   ),
   trio(
-    coverPeople.find((p) => /navy blazer/i.test(p.caption.en)),
-    coverPeople.find((p) => /Star Ferry/i.test(p.caption.en)),
-    coverPeople.find((p) => /harbour\./i.test(p.caption.en))
+    claimCaption(/navy blazer/i, "cover-4a"),
+    claimCaption(/Star Ferry/i, "cover-4b"),
+    claimCaption(/harbour\./i, "cover-4c")
   ),
 ].filter((s) => s.length === 3);
 
 const whyPhoto = {
-  fabrics: findByKind("storefront", /Wall of cloth|fabric bolts/i),
-  collars: findByKind("storefront", /collar-style|Collar styles/i),
-  buttons: findByCaption(/green buttons|button stitching|cross-stitch/i) || findByKind("detail"),
-  embroidery: findByCaption(/monogram/) || findByKind("detail", /monogram|刺繡/),
-  made: findByKind("workshop", /Cutters|industrial/),
-  people: findByKind("person", /pleated skirt|winning women|Daphne|golden hour/),
+  fabrics: claimCaption(/Wall of cloth/i, "why-cloths"),
+  collars: claimCaption(/Shop floor with collar styles/i, "why-collars"),
+  made: claimCaption(/Sewing a striped cloth on an industrial/i, "why-made"),
+  people: claimCaption(/White tailored shirt on a stone ledge/i, "why-people"),
 };
 
 const processPhoto = {
-  measure: findByKind("storefront", /Cutting tables|Service counter/),
-  cloth: findByKind("storefront", /Thomas Mason, Alumo/) || findByCaption(/Silverline/),
-  fit: findByKind("person", /looking to camera/),
-  deliver: findByKind("workshop", /order book|folded shirts/),
+  measure: claimCaption(/Cutting tables, collar display/i, "process-measure"),
+  cloth: claimCaption(/Shelves labelled Thomas Mason/i, "process-cloth"),
+  fit: claimCaption(/Service counter with light blue bolts/i, "process-fit"),
+  deliver: claimCaption(/Three folded shirts beside a tailor/i, "process-deliver"),
 };
+
+const workshop = [claimCaption(/Cutters and sewers at work/i, "workshop")].filter(Boolean);
+const storefront = [claimCaption(/Island Beverley workshop-shop/i, "shop")].filter(Boolean);
+const monograms = [
+  claimCaption(/Stacked cuffs embroidered MIRROR/i, "mono-1"),
+  claimCaption(/MIRROR monogram on a light check/i, "mono-2"),
+  claimCaption(/ERROR monogram on light blue diamond/i, "mono-3"),
+].filter(Boolean);
+
+const featured = FEATURED_IDS.map((id) => shirts.find((s) => s.id === id)).filter(Boolean);
+for (const s of featured) {
+  const remaining = s.photos.filter((p) => !claimed.has(p.src));
+  const primary =
+    remaining.find((p) => p.kind === "person") ||
+    remaining.find((p) => p.kind === "product") ||
+    remaining[0];
+  const extras = remaining.filter((p) => p !== primary).slice(0, 1);
+  const picked = [primary, ...extras].filter(Boolean);
+  for (const p of picked) claimed.add(p.src);
+  s.photos = picked;
+}
 
 const content = {
   brand: { en: "Win Guide Limited", zh: "穎佳有限公司" },
@@ -494,16 +512,6 @@ const content = {
       photo: whyPhoto.collars,
     },
     {
-      title: { en: "25 button colours", zh: "二十五種鈕色" },
-      body: { en: "Match the thread, or contrast it. Cross-stitch in scarlet, indigo, olive, purple.", zh: "鈕色可配車線，亦可對比。猩紅、靛藍、橄欖、紫色十字線。" },
-      photo: whyPhoto.buttons,
-    },
-    {
-      title: { en: "30 embroidery patterns", zh: "三十種刺繡" },
-      body: { en: "Initials on the cuff or the chest. Your mark, sewn in.", zh: "袖口或胸前刺繡名字。你的記號，縫上去。" },
-      photo: whyPhoto.embroidery,
-    },
-    {
       title: { en: "Made in Hong Kong", zh: "香港製造" },
       body: { en: "Cut and sewn here. Global ordering and worldwide delivery if you cannot visit.", zh: "在此裁剪車縫。不能到店亦可全球訂造、全球送貨。" },
       photo: whyPhoto.made,
@@ -514,7 +522,7 @@ const content = {
       photo: whyPhoto.people,
     },
   ],
-  shirts,
+  shirts: featured,
   workshop,
   storefront,
   monograms,
@@ -616,17 +624,79 @@ writeFileSync(
   "content.json",
   JSON.stringify(content, (k, v) => (k === "_orig" ? undefined : v), 2)
 );
-const photoCount = shirts.reduce((n, s) => n + s.photos.length, 0);
+
+function collectPhotos(node, acc = []) {
+  if (!node || typeof node !== "object") return acc;
+  if (Array.isArray(node)) {
+    for (const x of node) collectPhotos(x, acc);
+    return acc;
+  }
+  if (typeof node.src === "string" && node.caption && /assets\/photos\//.test(node.src)) acc.push(node);
+  for (const v of Object.values(node)) collectPhotos(v, acc);
+  return acc;
+}
+
+const allPhotos = collectPhotos(content);
+const srcSeen = new Map();
+const capSeen = new Map();
+const dupSrc = [];
+const dupCap = [];
+for (const p of allPhotos) {
+  if (srcSeen.has(p.src)) dupSrc.push(p.src);
+  else srcSeen.set(p.src, true);
+  const cap = p.caption?.en;
+  if (cap) {
+    if (capSeen.has(cap)) dupCap.push(cap);
+    else capSeen.set(cap, true);
+  }
+}
+if (dupSrc.length) throw new Error(`duplicate src: ${dupSrc.join(", ")}`);
+if (dupCap.length) throw new Error(`duplicate caption: ${dupCap.join(" | ")}`);
+
+const entries = [];
+for (const p of allPhotos) {
+  const stem = basename(p.src).replace(/\.(jpg|jpeg|png)$/i, "");
+  const meta = optimisePhoto(p.src, stem);
+  if (!meta) throw new Error(`optimise failed: ${p.src}`);
+  p.src = meta.src;
+  p.srcset = meta.srcset;
+  p.w = meta.w;
+  p.h = meta.h;
+  p.ratio = meta.ratio;
+  p.bucket = meta.bucket;
+  p.lqip = meta.lqip;
+  entries.push(meta);
+}
+writeManifest(entries);
+
+const keep = new Set(["manifest.json"]);
+for (const e of entries) {
+  keep.add(basename(e.src));
+  for (const part of e.srcset.split(",")) {
+    const file = part.trim().split(/\s+/)[0];
+    if (file) keep.add(basename(file));
+  }
+}
+const removed = sweepOrphans(keep);
+
+writeFileSync(
+  "content.json",
+  JSON.stringify(content, (k, v) => (k === "_orig" ? undefined : v), 2)
+);
+
+const photoCount = featured.reduce((n, s) => n + s.photos.length, 0);
 console.log(
   JSON.stringify(
     {
-      shirts: shirts.length,
+      shirts: featured.length,
       shirtPhotos: photoCount,
       workshop: workshop.length,
       storefront: storefront.length,
       monograms: monograms.length,
       coverSets: coverSets.length,
-      copied: copied.size,
+      claimed: claimed.size,
+      optimised: entries.length,
+      removed: removed.length,
     },
     null,
     2

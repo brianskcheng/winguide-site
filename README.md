@@ -24,7 +24,7 @@ node --test tests/acceptance.test.mjs
 
 Sanitised Facebook export: `reference/facebook-export/`. No DMs, followers, or devices. The original zip is not in the repo.
 
-Import again:
+Rebuild content and photos:
 
 ```bash
 node scripts/import-facebook.mjs <unzipped-export-dir>
@@ -33,9 +33,11 @@ node scripts/build-content.mjs
 node scripts/compress-videos.mjs
 ```
 
+`build-content.mjs` claims each photo once, trims baked-in white bars, and writes 720/1440 WebP plus an LQIP. Needs `ffmpeg` and `ffprobe` on PATH.
+
 ## Site
 
-Single page: Hero, cover slideshow, Why, The work, Testimonials, How it works, Contact. Lang and theme toggles are stored in the browser.
+Single page: hero with slideshow, Why, six case studies, Clients, How it works, Contact. Lang and theme toggles are stored in the browser.
 
 Enquire form posts to shirt@winguide.com.hk via Web3Forms once `enquiry.accessKey` is in `content.json`. Until then, call and WhatsApp carry the action.
 
