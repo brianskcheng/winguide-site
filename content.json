@@ -1,19 +1,889 @@
 {
-  "brand": { "en": "Win Guide Limited", "zh": "穎佳" },
-  "tagline": { "en": "Bespoke shirts, cut for you.", "zh": "度身訂造襯衫。" },
-  "fabrics": {
-    "en": "Fabric names and mill photos sit in this slot until the owner pack arrives.",
-    "zh": "布料名稱與廠方相片放於此欄，待東主素材到齊後替換。"
+  "brand": {
+    "en": "Win Guide Limited",
+    "zh": "穎佳"
   },
-  "process": [
-    { "en": "Measure", "zh": "量度" },
-    { "en": "Choose cloth", "zh": "選布" },
-    { "en": "Fit", "zh": "試身" },
-    { "en": "Deliver", "zh": "交付" }
+  "wordmark": {
+    "en": "Win Guide",
+    "zh": "穎佳"
+  },
+  "tagline": {
+    "en": "Visit Win Guide, exit a winning guy.",
+    "zh": "度身訂造 Win Guide，一着襯身變終極 winning guy。"
+  },
+  "since": {
+    "en": "Bespoke shirts in Hong Kong since 1960.",
+    "zh": "香港度身訂造襯衫，始於一九六零年。"
+  },
+  "story": {
+    "en": "Win Guide Limited makes tailor-made shirts in Causeway Bay. More than sixty years, three hundred cloths, Italian, English and Japanese mills — Thomas Mason among them — cut and sewn in Hong Kong.",
+    "zh": "穎佳在銅鑼灣度身訂造襯衫。六十多年、三百多款布料，意大利、英國、日本廠布，包括 Thomas Mason，一律香港製造。"
+  },
+  "usps": [
+    {
+      "en": "300+ fabrics",
+      "zh": "三百多款布料"
+    },
+    {
+      "en": "27 collar styles",
+      "zh": "二十七種領型"
+    },
+    {
+      "en": "25 button colours",
+      "zh": "二十五種鈕色"
+    },
+    {
+      "en": "30 embroidery patterns",
+      "zh": "三十種刺繡"
+    },
+    {
+      "en": "Made in Hong Kong",
+      "zh": "香港製造"
+    },
+    {
+      "en": "Men and women",
+      "zh": "男裝女裝"
+    }
   ],
-  "contact": { "whatsapp": "", "phone": "", "address": "Hong Kong" },
-  "permissionNote": {
-    "en": "Photographs and long copy are placeholders until the owner supplies licensed assets.",
-    "zh": "相片與長文案為暫代，待東主提供授權素材後替換。"
-  }
+  "process": [
+    {
+      "en": "Measure",
+      "zh": "量度"
+    },
+    {
+      "en": "Choose cloth",
+      "zh": "選布"
+    },
+    {
+      "en": "Fit",
+      "zh": "試身"
+    },
+    {
+      "en": "Deliver",
+      "zh": "交付"
+    }
+  ],
+  "nav": {
+    "shirts": {
+      "en": "Shirts",
+      "zh": "襯衫"
+    },
+    "fabrics": {
+      "en": "Fabrics",
+      "zh": "布料"
+    },
+    "visit": {
+      "en": "Visit",
+      "zh": "到店"
+    }
+  },
+  "shirts": [
+    {
+      "id": "vivid-violet",
+      "name": {
+        "en": "The Vivid Violet",
+        "zh": "The Vivid Violet · 鮮明紫"
+      },
+      "hook": {
+        "en": "High quality cotton fabrics . Custom-made ⚙️. Professional tailors . Competitive pricing . 60+ years of experience. Win Guide tailor-made shirts is all you need to nail that interview or impress your date. Visit us and look your best everyday .",
+        "zh": "High quality cotton fabrics . Custom-made ⚙️. Professional tailors . Competitive pricing . 60+ years of experience. Win Guide tailor-made shirts is all you need to nail that interview or impress your date. Visit us and look your best everyday ."
+      },
+      "specs": [
+        {
+          "en": "",
+          "zh": ""
+        }
+      ],
+      "photos": [
+        "assets/photos/vivid-violet-0.jpg",
+        "assets/photos/vivid-violet-1.jpg",
+        "assets/photos/vivid-violet-2.jpg"
+      ]
+    },
+    {
+      "id": "diamond-indigo",
+      "name": {
+        "en": "The Diamond Indigo",
+        "zh": "The Diamond Indigo · 菱紋靛藍"
+      },
+      "hook": {
+        "en": "A tailor-made dress shirt is all you need to look your best each and everyday .",
+        "zh": "A tailor-made dress shirt is all you need to look your best each and everyday ."
+      },
+      "specs": [
+        {
+          "en": "",
+          "zh": ""
+        },
+        {
+          "en": "",
+          "zh": ""
+        },
+        {
+          "en": "100% high quality cotton",
+          "zh": "100% high quality cotton"
+        },
+        {
+          "en": "Intricate argyle (diamond) pattern",
+          "zh": "Intricate argyle (diamond) pattern"
+        },
+        {
+          "en": "Spread collar style",
+          "zh": "Spread collar style"
+        },
+        {
+          "en": "Placket front",
+          "zh": "Placket front"
+        },
+        {
+          "en": "Translucent white buttons",
+          "zh": "Translucent white buttons"
+        },
+        {
+          "en": "Indigo button holes and thread",
+          "zh": "Indigo button holes and thread"
+        }
+      ],
+      "photos": [
+        "assets/photos/diamond-indigo-0.jpg",
+        "assets/photos/diamond-indigo-1.jpg",
+        "assets/photos/diamond-indigo-2.jpg"
+      ]
+    },
+    {
+      "id": "white-daphne",
+      "name": {
+        "en": "The White Daphne",
+        "zh": "The White Daphne · 白瑞香"
+      },
+      "hook": {
+        "en": "Daphnes come in pink, yellow and white. The colour white symbolizes elegance and beauty. Daphnes emit a sweet, succulent fragrance, resembling attractiveness and femininity. Some daphnes are evergreen, blooming robustly during the cold, dark winters, resembling a woman who handles challenges with grace and patience.",
+        "zh": "Daphnes come in pink, yellow and white. The colour white symbolizes elegance and beauty. Daphnes emit a sweet, succulent fragrance, resembling attractiveness and femininity. Some daphnes are evergreen, blooming robustly during the cold, dark winters, resembling a woman who handles challenges with grace and patience."
+      },
+      "specs": [
+        {
+          "en": "",
+          "zh": ""
+        },
+        {
+          "en": "",
+          "zh": ""
+        },
+        {
+          "en": "100% high quality cotton",
+          "zh": "100% high quality cotton"
+        },
+        {
+          "en": "Mini point collar",
+          "zh": "Mini point collar"
+        },
+        {
+          "en": "Placket front",
+          "zh": "Placket front"
+        },
+        {
+          "en": "Sky-blue buttons",
+          "zh": "Sky-blue buttons"
+        },
+        {
+          "en": "Large round single cuffs",
+          "zh": "Large round single cuffs"
+        },
+        {
+          "en": "Blue-white floral pattern on inner collar-band and cuffs",
+          "zh": "Blue-white floral pattern on inner collar-band and cuffs"
+        }
+      ],
+      "photos": [
+        "assets/photos/white-daphne-0.jpg",
+        "assets/photos/white-daphne-1.jpg",
+        "assets/photos/white-daphne-2.jpg"
+      ]
+    },
+    {
+      "id": "persian-pink",
+      "name": {
+        "en": "The Persian Pink",
+        "zh": "The Persian Pink · 波斯粉"
+      },
+      "hook": {
+        "en": "It's a common misconception than real men don't wear pink, so allow me to educate you. Pink and blue weren't originally gender specific until the 1960s, when companies got greedy and introduced gender specific clothing. So guess what, \"real men don't wear pink\" is just a myth born from capitalism!",
+        "zh": "It's a common misconception than real men don't wear pink, so allow me to educate you. Pink and blue weren't originally gender specific until the 1960s, when companies got greedy and introduced gender specific clothing. So guess what, \"real men don't wear pink\" is just a myth born from capitalism!"
+      },
+      "specs": [
+        {
+          "en": "",
+          "zh": ""
+        },
+        {
+          "en": "",
+          "zh": ""
+        },
+        {
+          "en": "100% High Quality Cotton",
+          "zh": "100% High Quality Cotton"
+        },
+        {
+          "en": "Spread Collar Style",
+          "zh": "Spread Collar Style"
+        },
+        {
+          "en": "Placket Front",
+          "zh": "Placket Front"
+        },
+        {
+          "en": "Translucent Light Pink Buttons",
+          "zh": "Translucent Light Pink Buttons"
+        },
+        {
+          "en": "Scarlet button holes and thread",
+          "zh": "Scarlet button holes and thread"
+        },
+        {
+          "en": "Angled cuffs with double buttons",
+          "zh": "Angled cuffs with double buttons"
+        }
+      ],
+      "photos": [
+        "assets/photos/persian-pink-0.jpg",
+        "assets/photos/persian-pink-1.jpg",
+        "assets/photos/persian-pink-2.jpg"
+      ]
+    },
+    {
+      "id": "timeless-azure",
+      "name": {
+        "en": "The Timeless Azure",
+        "zh": "The Timeless Azure · 永恆蔚藍"
+      },
+      "hook": {
+        "en": "A marvelous artpiece, waiting to be worn by you",
+        "zh": "A marvelous artpiece, waiting to be worn by you"
+      },
+      "specs": [
+        {
+          "en": "",
+          "zh": ""
+        },
+        {
+          "en": "",
+          "zh": ""
+        },
+        {
+          "en": "100% High Quality Italian Cotton - Albini Fabrics",
+          "zh": "100% High Quality Italian Cotton - Albini Fabrics"
+        },
+        {
+          "en": "Hidden Button Collar Style",
+          "zh": "Hidden Button Collar Style"
+        },
+        {
+          "en": "Placket Front",
+          "zh": "Placket Front"
+        },
+        {
+          "en": "Butterfly-shaped intricacies on shirt underside",
+          "zh": "Butterfly-shaped intricacies on shirt underside"
+        },
+        {
+          "en": "Sky Blue Buttons",
+          "zh": "Sky Blue Buttons"
+        },
+        {
+          "en": "Oceanic Blue Button holes and thread",
+          "zh": "Oceanic Blue Button holes and thread"
+        }
+      ],
+      "photos": [
+        "assets/photos/timeless-azure-0.jpg",
+        "assets/photos/timeless-azure-1.jpg",
+        "assets/photos/timeless-azure-2.jpg"
+      ]
+    },
+    {
+      "id": "white-blue-polkadot",
+      "name": {
+        "en": "The White-Blue Polkadot",
+        "zh": "The White-Blue Polkadot · 藍白波點"
+      },
+      "hook": {
+        "en": "A lifelong gift, is a shirt that fits.",
+        "zh": "A lifelong gift, is a shirt that fits."
+      },
+      "specs": [
+        {
+          "en": "",
+          "zh": ""
+        },
+        {
+          "en": "",
+          "zh": ""
+        },
+        {
+          "en": "100% Quality Cotton",
+          "zh": "100% Quality Cotton"
+        },
+        {
+          "en": "Small wavy diamond pattern",
+          "zh": "Small wavy diamond pattern"
+        },
+        {
+          "en": "Spread Collar Style",
+          "zh": "Spread Collar Style"
+        },
+        {
+          "en": "Placket Front",
+          "zh": "Placket Front"
+        },
+        {
+          "en": "White Buttons",
+          "zh": "White Buttons"
+        },
+        {
+          "en": "Blue Button holes and thread",
+          "zh": "Blue Button holes and thread"
+        }
+      ],
+      "photos": [
+        "assets/photos/white-blue-polkadot-0.jpg",
+        "assets/photos/white-blue-polkadot-1.jpg"
+      ]
+    },
+    {
+      "id": "white-diamond",
+      "name": {
+        "en": "The White Diamond",
+        "zh": "The White Diamond · 白鑽"
+      },
+      "hook": {
+        "en": "This is not your ordinary white shirt. Look closely and observe its underlying beautiful intricacies. A subtle yet sensational touch to a plain white shirt. Personalize yours now at Win Guide Limited, your Go-To shirtmaker since 1960",
+        "zh": "This is not your ordinary white shirt. Look closely and observe its underlying beautiful intricacies. A subtle yet sensational touch to a plain white shirt. Personalize yours now at Win Guide Limited, your Go-To shirtmaker since 1960"
+      },
+      "specs": [
+        {
+          "en": "High Quality 100% Cotton",
+          "zh": "High Quality 100% Cotton"
+        },
+        {
+          "en": "Intricate argyle (diamond) pattern",
+          "zh": "Intricate argyle (diamond) pattern"
+        },
+        {
+          "en": "Hidden Button Collar Style",
+          "zh": "Hidden Button Collar Style"
+        },
+        {
+          "en": "French Placket (plain front)",
+          "zh": "French Placket (plain front)"
+        },
+        {
+          "en": "Light Green Buttons",
+          "zh": "Light Green Buttons"
+        },
+        {
+          "en": "Olive Green Button holes and thread",
+          "zh": "Olive Green Button holes and thread"
+        },
+        {
+          "en": "Single round cuffs",
+          "zh": "Single round cuffs"
+        },
+        {
+          "en": "Blue & Black Pattern on inner collar-band and cuffs",
+          "zh": "Blue & Black Pattern on inner collar-band and cuffs"
+        }
+      ],
+      "photos": [
+        "assets/photos/white-diamond-0.jpg",
+        "assets/photos/white-diamond-1.jpg",
+        "assets/photos/white-diamond-2.jpg"
+      ]
+    },
+    {
+      "id": "quintessential-tux-shirt",
+      "name": {
+        "en": "The Quintessential Tux Shirt",
+        "zh": "The Quintessential Tux Shirt · 禮服翼領"
+      },
+      "hook": {
+        "en": "The soul of a quality tux shirt is an upright, definitive wing tip collar. Put on a red/black bowtie and look your smartest in any occasion with your personalized tux shirt",
+        "zh": "The soul of a quality tux shirt is an upright, definitive wing tip collar. Put on a red/black bowtie and look your smartest in any occasion with your personalized tux shirt"
+      },
+      "specs": [
+        {
+          "en": "100% Cotton",
+          "zh": "100% Cotton"
+        },
+        {
+          "en": "Wing Tip Collar",
+          "zh": "Wing Tip Collar"
+        },
+        {
+          "en": "Placket front",
+          "zh": "Placket front"
+        },
+        {
+          "en": "Tuxedo studs",
+          "zh": "Tuxedo studs"
+        },
+        {
+          "en": "Embroidered Double cuff with Scissor Cufflinks",
+          "zh": "Embroidered Double cuff with Scissor Cufflinks"
+        },
+        {
+          "en": "",
+          "zh": ""
+        }
+      ],
+      "photos": [
+        "assets/photos/quintessential-tux-shirt-0.jpg",
+        "assets/photos/quintessential-tux-shirt-1.jpg",
+        "assets/photos/quintessential-tux-shirt-2.jpg"
+      ]
+    },
+    {
+      "id": "actual-checkered-monochrome",
+      "name": {
+        "en": "The Actual Checkered Monochrome",
+        "zh": "The Actual Checkered Monochrome · 單色格（實着）"
+      },
+      "hook": {
+        "en": "Spend your $5000 e-voucher wisely and get yourself a stunning dress shirt to wow your boss, colleagues and friends! Remember,",
+        "zh": "Spend your $5000 e-voucher wisely and get yourself a stunning dress shirt to wow your boss, colleagues and friends! Remember,"
+      },
+      "specs": [
+        {
+          "en": "100% Cotton",
+          "zh": "100% Cotton"
+        },
+        {
+          "en": "Regular Collar",
+          "zh": "Regular Collar"
+        },
+        {
+          "en": "White Button",
+          "zh": "White Button"
+        },
+        {
+          "en": "Grey Sewing thread colour",
+          "zh": "Grey Sewing thread colour"
+        },
+        {
+          "en": "Extra fabric on inner collar-band",
+          "zh": "Extra fabric on inner collar-band"
+        },
+        {
+          "en": "",
+          "zh": ""
+        }
+      ],
+      "photos": [
+        "assets/photos/actual-checkered-monochrome-0.jpg",
+        "assets/photos/actual-checkered-monochrome-1.jpg",
+        "assets/photos/actual-checkered-monochrome-2.jpg"
+      ]
+    },
+    {
+      "id": "classic-white-2",
+      "name": {
+        "en": "The Classic White 2",
+        "zh": "The Classic White 2"
+      },
+      "hook": {
+        "en": "Your usual business dress shirt but with a hint of flare. Customize yours now!",
+        "zh": "Your usual business dress shirt but with a hint of flare. Customize yours now!"
+      },
+      "specs": [
+        {
+          "en": "100% Cotton",
+          "zh": "100% Cotton"
+        },
+        {
+          "en": "Spread Collar",
+          "zh": "Spread Collar"
+        },
+        {
+          "en": "Placket front",
+          "zh": "Placket front"
+        },
+        {
+          "en": "White Buttons",
+          "zh": "White Buttons"
+        },
+        {
+          "en": "Black Button holes and thread",
+          "zh": "Black Button holes and thread"
+        },
+        {
+          "en": "Double Cuff",
+          "zh": "Double Cuff"
+        },
+        {
+          "en": "Black & White Hatched pattern on inner collar-band",
+          "zh": "Black & White Hatched pattern on inner collar-band"
+        },
+        {
+          "en": "",
+          "zh": ""
+        }
+      ],
+      "photos": [
+        "assets/photos/classic-white-2-0.jpg",
+        "assets/photos/classic-white-2-1.jpg",
+        "assets/photos/classic-white-2-2.jpg"
+      ]
+    },
+    {
+      "id": "striped-murasaki-bored-of-the-classics-enhance-your-charisma-at-work-with-this-simple-yet-alluring-design-customize-yours-now",
+      "name": {
+        "en": "The Striped Murasaki. Bored of the classics? Enhance your charisma at work with this simple yet alluring design. Customize yours now!",
+        "zh": "The Striped Murasaki. Bored of the classics? Enhance your charisma at work with this simple yet alluring design. Customize yours now!"
+      },
+      "hook": {
+        "en": "The Striped Murasaki. Bored of the classics? Enhance your charisma at work with this simple yet alluring design. Customize yours now!",
+        "zh": "The Striped Murasaki. Bored of the classics? Enhance your charisma at work with this simple yet alluring design. Customize yours now!"
+      },
+      "specs": [
+        {
+          "en": "100% Cotton",
+          "zh": "100% Cotton"
+        },
+        {
+          "en": "Spread Collar",
+          "zh": "Spread Collar"
+        },
+        {
+          "en": "Placket front",
+          "zh": "Placket front"
+        },
+        {
+          "en": "Dark Purple Buttons",
+          "zh": "Dark Purple Buttons"
+        },
+        {
+          "en": "Dark Purple Button holes and thread",
+          "zh": "Dark Purple Button holes and thread"
+        },
+        {
+          "en": "Embroidered Double cuff",
+          "zh": "Embroidered Double cuff"
+        },
+        {
+          "en": "Violet Pattern on inner collar-band",
+          "zh": "Violet Pattern on inner collar-band"
+        },
+        {
+          "en": "",
+          "zh": ""
+        }
+      ],
+      "photos": [
+        "assets/photos/striped-murasaki-bored-of-the-classics-enhance-your-charisma-at-work-with-this-simple-yet-alluring-design-customize-yours-now-0.jpg",
+        "assets/photos/striped-murasaki-bored-of-the-classics-enhance-your-charisma-at-work-with-this-simple-yet-alluring-design-customize-yours-now-1.jpg"
+      ]
+    },
+    {
+      "id": "blue-porcelain",
+      "name": {
+        "en": "The Blue Porcelain",
+        "zh": "The Blue Porcelain · 青花瓷"
+      },
+      "hook": {
+        "en": "- Get yourself a ballistic blue-white dress shirt and become the ultimate winning guy✨ Personalize your style now!",
+        "zh": "- Get yourself a ballistic blue-white dress shirt and become the ultimate winning guy✨ Personalize your style now!"
+      },
+      "specs": [
+        {
+          "en": "100% Cotton (Thomas Mason)",
+          "zh": "100% Cotton (Thomas Mason)"
+        },
+        {
+          "en": "Double Button Spread Collar",
+          "zh": "Double Button Spread Collar"
+        },
+        {
+          "en": "French front (No Front Placket)",
+          "zh": "French front (No Front Placket)"
+        },
+        {
+          "en": "Red & Blue Button Thread and Button Holes",
+          "zh": "Red & Blue Button Thread and Button Holes"
+        },
+        {
+          "en": "Angled single cuffs",
+          "zh": "Angled single cuffs"
+        },
+        {
+          "en": "Red monogram on left cuff",
+          "zh": "Red monogram on left cuff"
+        },
+        {
+          "en": "",
+          "zh": ""
+        }
+      ],
+      "photos": [
+        "assets/photos/blue-porcelain-0.jpg",
+        "assets/photos/blue-porcelain-1.jpg",
+        "assets/photos/blue-porcelain-2.jpg"
+      ]
+    },
+    {
+      "id": "white-scarlet",
+      "name": {
+        "en": "The White Scarlet",
+        "zh": "The White Scarlet · 白紅"
+      },
+      "hook": {
+        "en": "Sharpen your style by adding this eye-catching dress shirt to your collection. Personalize yours now!",
+        "zh": "Sharpen your style by adding this eye-catching dress shirt to your collection. Personalize yours now!"
+      },
+      "specs": [
+        {
+          "en": "100% Cotton",
+          "zh": "100% Cotton"
+        },
+        {
+          "en": "Triple button High Collar",
+          "zh": "Triple button High Collar"
+        },
+        {
+          "en": "White Buttons",
+          "zh": "White Buttons"
+        },
+        {
+          "en": "Red Button thread",
+          "zh": "Red Button thread"
+        },
+        {
+          "en": "Red flower-pattern on inner collar-band",
+          "zh": "Red flower-pattern on inner collar-band"
+        },
+        {
+          "en": "",
+          "zh": ""
+        }
+      ],
+      "photos": [
+        "assets/photos/white-scarlet-0.jpg",
+        "assets/photos/white-scarlet-1.jpg"
+      ]
+    },
+    {
+      "id": "checkered-monochrome",
+      "name": {
+        "en": "The Checkered Monochrome",
+        "zh": "The Checkered Monochrome · 單色格"
+      },
+      "hook": {
+        "en": "Large Round Single Cuffs. Personalize your style now!",
+        "zh": "Large Round Single Cuffs. Personalize your style now!"
+      },
+      "specs": [
+        {
+          "en": "",
+          "zh": ""
+        }
+      ],
+      "photos": [
+        "assets/photos/checkered-monochrome-0.jpg",
+        "assets/photos/checkered-monochrome-1.jpg"
+      ]
+    },
+    {
+      "id": "soothing-light-blue",
+      "name": {
+        "en": "The Soothing Light-Blue",
+        "zh": "The Soothing Light-Blue · 舒柔淺藍"
+      },
+      "hook": {
+        "en": "Breathable and durable linen, perfect for the summer. Customize yours now!",
+        "zh": "Breathable and durable linen, perfect for the summer. Customize yours now!"
+      },
+      "specs": [
+        {
+          "en": "Linen",
+          "zh": "Linen"
+        },
+        {
+          "en": "Round Stand Collar",
+          "zh": "Round Stand Collar"
+        },
+        {
+          "en": "Round single cuff with 2 buttons (loose/tight fit)",
+          "zh": "Round single cuff with 2 buttons (loose/tight fit)"
+        },
+        {
+          "en": "Half placket front with 4 buttons",
+          "zh": "Half placket front with 4 buttons"
+        },
+        {
+          "en": "",
+          "zh": ""
+        }
+      ],
+      "photos": [
+        "assets/photos/soothing-light-blue-0.jpg",
+        "assets/photos/soothing-light-blue-1.jpg",
+        "assets/photos/soothing-light-blue-2.jpg"
+      ]
+    },
+    {
+      "id": "classic-white",
+      "name": {
+        "en": "The Classic White",
+        "zh": "The Classic White · 經典白"
+      },
+      "hook": {
+        "en": "A must-have for all winning guys. Customize yours now!",
+        "zh": "A must-have for all winning guys. Customize yours now!"
+      },
+      "specs": [
+        {
+          "en": "100% Cotton",
+          "zh": "100% Cotton"
+        },
+        {
+          "en": "Regular Collar",
+          "zh": "Regular Collar"
+        },
+        {
+          "en": "White Button",
+          "zh": "White Button"
+        },
+        {
+          "en": "Grey Sewing thread colour",
+          "zh": "Grey Sewing thread colour"
+        },
+        {
+          "en": "Extra fabric on inner collar-band",
+          "zh": "Extra fabric on inner collar-band"
+        },
+        {
+          "en": "",
+          "zh": ""
+        }
+      ],
+      "photos": [
+        "assets/photos/classic-white-0.jpg"
+      ]
+    }
+  ],
+  "fabrics": [
+    {
+      "name": {
+        "en": "Polyester-cotton",
+        "zh": "滌棉"
+      },
+      "price": "HK$390",
+      "note": {
+        "en": "Everyday cloth. As posted 2021.",
+        "zh": "日常布料。二零二一年刊出。"
+      }
+    },
+    {
+      "name": {
+        "en": "100% cotton",
+        "zh": "純棉"
+      },
+      "price": "HK$530+",
+      "note": {
+        "en": "Core business shirts.",
+        "zh": "主力商務襯衫。"
+      }
+    },
+    {
+      "name": {
+        "en": "Thomas Mason Italian / English cotton",
+        "zh": "Thomas Mason 意英純棉"
+      },
+      "price": "HK$760+",
+      "note": {
+        "en": "Thirty-plus years with the mill. About 20–30% below typical Hong Kong quotes for the same cloth.",
+        "zh": "與廠方合作三十多年。同級布料約低兩至三成。"
+      }
+    }
+  ],
+  "payments": [
+    "Octopus",
+    "Visa",
+    "Mastercard",
+    "American Express",
+    "UnionPay",
+    "JCB"
+  ],
+  "testimonial": {
+    "name": {
+      "en": "Raymond Wong 黃偉文",
+      "zh": "黃偉文 Raymond Wong"
+    },
+    "role": {
+      "en": "Senior District Director, Manulife PIF. Client for 16 years.",
+      "zh": "宏利金融 PIF 高級分區總監。十六年客戶。"
+    },
+    "quote": {
+      "en": "A sixteen-year client. Hear his account of Win Guide shirts.",
+      "zh": "這十六年來，他是穎佳的尊貴客戶。請聽他對穎佳恤衫的見證。"
+    },
+    "video": "assets/video/raymond-wong.mp4",
+    "poster": "assets/video/raymond-wong.jpg"
+  },
+  "visit": {
+    "address": {
+      "en": "Rm 4, 12/F, Island Beverley, Causeway Bay, Hong Kong (opposite Sogo)",
+      "zh": "香港銅鑼灣金百利12樓4室（崇光對面）"
+    },
+    "hours": {
+      "en": "Mon–Sat 10:00–19:45. Closed Sunday and public holidays.",
+      "zh": "星期一至六上午十時至晚上七時四十五分。星期日及公眾假期休息。"
+    },
+    "phone": "+852 2895 6868",
+    "tel": "+85228956868",
+    "email": "shirt@winguide.com.hk",
+    "map": "https://www.google.com/maps/search/?api=1&query=Island+Beverley+Causeway+Bay+Hong+Kong",
+    "facebook": "https://www.facebook.com/winguideshirt",
+    "instagram": "https://www.instagram.com/winguideshirt"
+  },
+  "videos": [
+    {
+      "src": "assets/video/raymond-wong.mp4",
+      "poster": "assets/video/raymond-wong.jpg",
+      "caption": {
+        "en": "Raymond Wong, client for 16 years.",
+        "zh": "黃偉文，十六年客戶。"
+      }
+    },
+    {
+      "src": "assets/video/intro.mp4",
+      "poster": "assets/video/intro.jpg",
+      "caption": {
+        "en": "Why a tailor-made shirt.",
+        "zh": "為何要度身訂造。"
+      }
+    },
+    {
+      "src": "assets/video/clip-1.mp4",
+      "poster": "assets/video/clip-1.jpg",
+      "caption": {
+        "en": "From the workshop.",
+        "zh": "工場片段。"
+      }
+    },
+    {
+      "src": "assets/video/clip-2.mp4",
+      "poster": "assets/video/clip-2.jpg",
+      "caption": {
+        "en": "From the workshop.",
+        "zh": "工場片段。"
+      }
+    },
+    {
+      "src": "assets/video/clip-3.mp4",
+      "poster": "assets/video/clip-3.jpg",
+      "caption": {
+        "en": "From the workshop.",
+        "zh": "工場片段。"
+      }
+    }
+  ]
 }
