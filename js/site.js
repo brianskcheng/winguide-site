@@ -41,8 +41,11 @@ export function fillNav(data, lang) {
     a.textContent = t(label, lang);
     a.href = href;
   }
+  const name = t(data.wordmark, lang);
+  const word = document.getElementById("logo-word");
+  if (word) word.textContent = name;
   const logo = document.getElementById("logo");
-  if (logo) logo.textContent = t(data.wordmark, lang);
+  if (logo) logo.setAttribute("aria-label", name);
 }
 
 export function pageShell(title) {

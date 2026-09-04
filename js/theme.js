@@ -1,4 +1,4 @@
-const KEY = "wg-theme";
+const KEY = "wg-theme-v3";
 
 export function currentTheme() {
   try {

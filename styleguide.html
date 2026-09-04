@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,17 +9,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400&family=Noto+Sans+TC:wght@300;400&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/site.css" />
-  <script>try{if(localStorage.getItem("wg-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+  <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("wg-theme-v3")==="dark"?"dark":"light")}catch(e){}</script>
 </head>
 <body>
   <header class="nav">
-    <a class="nav__logo" href="index.html">Win Guide</a>
+    <a class="nav__logo" href="index.html" aria-label="Win Guide">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Win Guide</span>
+    </a>
     <nav class="nav__links">
       <a href="index.html">Home</a>
       <a href="styleguide.html" aria-current="page">Style</a>
     </nav>
     <div class="nav__tools">
-      <button class="theme" id="theme" type="button">Dark</button>
+      <button class="theme" id="theme" type="button" aria-pressed="false">Dark</button>
     </div>
   </header>
   <main class="wrap" style="padding-top:calc(var(--nav-height) + var(--space-xl))">
@@ -60,7 +63,30 @@
     </section>
   </main>
   <footer class="foot">
-    <p>Rm 1204, 12/F Island Beverley, Causeway Bay</p>
+    <div class="foot__brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <p class="foot__copy">Rm 1204, 12/F Island Beverley, Causeway Bay</p>
+    </div>
+    <nav class="foot__links" aria-label="Map, Facebook and Instagram">
+      <a class="foot__icon" href="https://www.google.com/maps/search/?api=1&query=Island+Beverley+Causeway+Bay" aria-label="Map">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M12 21s6.5-5.2 6.5-11a6.5 6.5 0 1 0-13 0c0 5.8 6.5 11 6.5 11z" />
+          <circle cx="12" cy="10" r="2.25" />
+        </svg>
+      </a>
+      <a class="foot__icon" href="https://www.facebook.com/winguideshirt" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
+          <path d="M15.1 8H13V6.5c0-.5.1-1.2 1.2-1.2H15V3h-2.2C10.2 3 9 4.8 9 6.8V8H7v2.5h2V21h3.1v-10.5h2.3L15.1 8z" />
+        </svg>
+      </a>
+      <a class="foot__icon" href="https://www.instagram.com/winguideshirt" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3.5" y="3.5" width="17" height="17" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
   </footer>
   <script type="module">
     import { bindTheme } from "./js/theme.js";

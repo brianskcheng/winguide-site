@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
-import { basename, join } from "node:path";
+import { existsSync, mkdirSync, readdirSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const PHOTO_DIR = "assets/photos";
-const SAMPLE = 160;
-const WHITE = 242;
-const PAD_MIN = 0.02;
+const WHITE = 228;
+const COVER = 0.82;
+const STD_MAX = 22;
+const INSET_PX = 6;
+const KEEP_FRAC = 0.45;
 
 function which(name) {
   const home = process.env.LOCALAPPDATA || "";
@@ -49,53 +51,89 @@ export function probeSize(file) {
   return { w, h };
 }
 
+function evenCeil(n) {
+  return Math.ceil(Math.max(0, n) / 2) * 2;
+}
+
+function evenFloor(n) {
+  return Math.max(0, Math.floor(n / 2) * 2);
+}
+
+function lum(buf, w, x, y) {
+  const i = (y * w + x) * 3;
+  return (buf[i] + buf[i + 1] + buf[i + 2]) / 3;
+}
+
+export function lineIsPad(buf, w, h, side, offset) {
+  const n = side === "left" || side === "right" ? h : w;
+  if (offset < 0 || (side === "left" || side === "right" ? offset >= w : offset >= h)) return false;
+  let white = 0;
+  let sum = 0;
+  let sum2 = 0;
+  for (let i = 0; i < n; i += 1) {
+    const x = side === "left" ? offset : side === "right" ? w - 1 - offset : i;
+    const y = side === "top" ? offset : side === "bottom" ? h - 1 - offset : i;
+    const v = lum(buf, w, x, y);
+    sum += v;
+    sum2 += v * v;
+    if (v >= WHITE) white += 1;
+  }
+  const mean = sum / n;
+  const std = Math.sqrt(Math.max(0, sum2 / n - mean * mean));
+  return white / n >= COVER && mean >= WHITE && std <= STD_MAX;
+}
+
+export function padFromRgb(buf, w, h) {
+  const walk = (side) => {
+    const max = side === "left" || side === "right" ? w : h;
+    const cap = Math.max(8, Math.floor(max * 0.25));
+    let d = 0;
+    while (d < cap && lineIsPad(buf, w, h, side, d)) d += 1;
+    return d;
+  };
+  return {
+    top: walk("top"),
+    bottom: walk("bottom"),
+    left: walk("left"),
+    right: walk("right"),
+  };
+}
+
+export function cropBox(ow, oh, pad, inset = INSET_PX) {
+  const maxPad = Math.max(pad.top, pad.bottom, pad.left, pad.right);
+  const trim = maxPad >= 1;
+  const extra = trim ? inset : 0;
+  const x = evenCeil(pad.left + extra);
+  const y = evenCeil(pad.top + extra);
+  const right = evenFloor(ow - pad.right - extra);
+  const bottom = evenFloor(oh - pad.bottom - extra);
+  const cw = evenFloor(right - x);
+  const ch = evenFloor(bottom - y);
+  if (!trim || cw < 8 || ch < 8 || cw < ow * KEEP_FRAC || ch < oh * KEEP_FRAC) {
+    return { x: 0, y: 0, cw: ow, ch: oh, trim: false };
+  }
+  return { x, y, cw, ch, trim: true };
+}
+
 export function detectPad(file) {
+  const { w, h } = probeSize(file);
   const buf = run(FFMPEG, [
     "-v", "error",
     "-i", file,
-    "-vf", `scale=${SAMPLE}:${SAMPLE}`,
     "-frames:v", "1",
     "-pix_fmt", "rgb24",
     "-f", "rawvideo",
     "-",
   ]);
-  const px = (x, y) => {
-    const i = (y * SAMPLE + x) * 3;
-    return (buf[i] + buf[i + 1] + buf[i + 2]) / 3;
-  };
-  const rowWhite = (y) => {
-    for (let x = 0; x < SAMPLE; x += 1) if (px(x, y) < WHITE) return false;
-    return true;
-  };
-  const colWhite = (x) => {
-    for (let y = 0; y < SAMPLE; y += 1) if (px(x, y) < WHITE) return false;
-    return true;
-  };
-  let t = 0;
-  let b = SAMPLE - 1;
-  let l = 0;
-  let r = SAMPLE - 1;
-  while (t < b && rowWhite(t)) t += 1;
-  while (b > t && rowWhite(b)) b -= 1;
-  while (l < r && colWhite(l)) l += 1;
-  while (r > l && colWhite(r)) r -= 1;
-  return {
-    top: t / SAMPLE,
-    bottom: (SAMPLE - 1 - b) / SAMPLE,
-    left: l / SAMPLE,
-    right: (SAMPLE - 1 - r) / SAMPLE,
-  };
+  if (buf.length < w * h * 3) {
+    return { top: 0, bottom: 0, left: 0, right: 0 };
+  }
+  return padFromRgb(buf.subarray(0, w * h * 3), w, h);
 }
 
-function even(n) {
-  return Math.max(2, Math.floor(n / 2) * 2);
-}
-
-export function ratioBucket(w, h) {
-  const r = w / h;
-  if (r >= 1.2) return "3/2";
-  if (r <= 0.85) return "4/5";
-  return "1/1";
+export function leftoverPad(file) {
+  const pad = detectPad(file);
+  return Math.max(pad.top, pad.bottom, pad.left, pad.right);
 }
 
 function lqipDataUri(file) {
@@ -111,46 +149,51 @@ function lqipDataUri(file) {
   return `data:image/webp;base64,${buf.toString("base64")}`;
 }
 
+function encodeWebp(src, dest, vf, quality) {
+  run(FFMPEG, [
+    "-y", "-v", "error",
+    "-i", src,
+    "-vf", vf,
+    "-frames:v", "1",
+    "-c:v", "libwebp",
+    "-quality", String(quality),
+    dest,
+  ]);
+}
+
+function recropInPlace(file) {
+  const { w, h } = probeSize(file);
+  const box = cropBox(w, h, detectPad(file), 4);
+  if (!box.trim) return false;
+  const tmp = `${file}.tmp.webp`;
+  encodeWebp(file, tmp, `crop=${box.cw}:${box.ch}:${box.x}:${box.y}`, 68);
+  renameSync(tmp, file);
+  return true;
+}
+
+export function ratioBucket(w, h) {
+  const r = w / h;
+  if (r >= 1.2) return "3/2";
+  if (r <= 0.85) return "4/5";
+  return "1/1";
+}
+
 export function optimisePhoto(srcPath, stem, outDir = PHOTO_DIR) {
   if (!existsSync(srcPath)) return null;
   mkdirSync(outDir, { recursive: true });
   const { w: ow, h: oh } = probeSize(srcPath);
-  const pad = detectPad(srcPath);
-  const trim =
-    pad.top > PAD_MIN || pad.bottom > PAD_MIN || pad.left > PAD_MIN || pad.right > PAD_MIN;
-  const inset = trim ? 0.005 : 0;
-  let x = even((pad.left + inset) * ow);
-  let y = even((pad.top + inset) * oh);
-  let cw = even(ow - x - (pad.right + inset) * ow);
-  let ch = even(oh - y - (pad.bottom + inset) * oh);
-  if (x + cw > ow) cw = even(ow - x);
-  if (y + ch > oh) ch = even(oh - y);
-  const canCrop = trim && cw >= 8 && ch >= 8;
-  const crop = canCrop ? `crop=${cw}:${ch}:${x}:${y},` : "";
+  const box = cropBox(ow, oh, detectPad(srcPath));
+  const crop = box.trim ? `crop=${box.cw}:${box.ch}:${box.x}:${box.y},` : "";
   const out1440 = join(outDir, `${stem}-1440.webp`);
   const out720 = join(outDir, `${stem}-720.webp`);
-  run(FFMPEG, [
-    "-y", "-v", "error",
-    "-i", srcPath,
-    "-vf", `${crop}scale='min(1440,iw)':-2`,
-    "-frames:v", "1",
-    "-c:v", "libwebp",
-    "-quality", "68",
-    out1440,
-  ]);
-  run(FFMPEG, [
-    "-y", "-v", "error",
-    "-i", out1440,
-    "-vf", "scale='min(720,iw)':-2",
-    "-frames:v", "1",
-    "-c:v", "libwebp",
-    "-quality", "64",
-    out720,
-  ]);
+  encodeWebp(srcPath, out1440, `${crop}scale='min(1440,iw)':-2`, 68);
+  recropInPlace(out1440);
+  recropInPlace(out1440);
+  encodeWebp(out1440, out720, "scale='min(720,iw)':-2", 64);
   const size = probeSize(out1440);
   const src = out720.replace(/\\/g, "/");
   const hi = out1440.replace(/\\/g, "/");
-  const entry = {
+  return {
     src,
     srcset: `${src} 720w, ${hi} 1440w`,
     w: size.w,
@@ -160,7 +203,6 @@ export function optimisePhoto(srcPath, stem, outDir = PHOTO_DIR) {
     lqip: lqipDataUri(out720),
     stem,
   };
-  return entry;
 }
 
 export function writeManifest(entries, dir = PHOTO_DIR) {
@@ -186,4 +228,3 @@ export function sweepOrphans(keepNames, dir = PHOTO_DIR) {
   }
   return removed;
 }
-

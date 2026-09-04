@@ -4,7 +4,7 @@ export function mountForm(root, data, lang) {
   if (!root) return;
   const key = data.enquiry?.accessKey;
   if (!key) {
-    root.innerHTML = `<p class="muted">${t(data.enquiry.fallback, lang)}</p>`;
+    root.replaceChildren();
     return;
   }
   root.innerHTML = `

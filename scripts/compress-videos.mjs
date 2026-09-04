@@ -13,7 +13,7 @@ const picks = [
     src: join(RAW, "195560962502268.mp4"),
     dest: "assets/video/intro.mp4",
     poster: "assets/video/intro.jpg",
-    caption: { en: "Why a tailor-made shirt.", zh: "為甚麼要度身訂造。" },
+    caption: { en: "Why a tailor-made shirt.", zh: "為何度身訂造。" },
   },
   {
     src: join(RAW, "861766524430940.mp4"),
@@ -41,16 +41,36 @@ for (const p of picks) {
     console.warn("missing", p.src);
     continue;
   }
-  const enc = spawnSync(
-    FF,
-    ["-y", "-i", p.src, "-vf", "scale=-2:720", "-c:v", "libx264", "-crf", "32", "-preset", "veryfast", "-an", "-movflags", "+faststart", p.dest],
-    { stdio: "inherit" }
-  );
+  const client = p.dest.endsWith("raymond-wong.mp4");
+  const args = client
+    ? ["-y", "-i", p.src, "-c", "copy", "-movflags", "+faststart", p.dest]
+    : [
+        "-y",
+        "-i",
+        p.src,
+        "-vf",
+        "scale=-2:720",
+        "-c:v",
+        "libx264",
+        "-crf",
+        "32",
+        "-preset",
+        "veryfast",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "128k",
+        "-movflags",
+        "+faststart",
+        p.dest,
+      ];
+  const enc = spawnSync(FF, args, { stdio: "inherit" });
   if (enc.status !== 0) throw new Error("ffmpeg failed " + p.src);
   spawnSync(FF, ["-y", "-i", p.dest, "-ss", "00:00:01", "-frames:v", "1", "-update", "1", p.poster], { stdio: "inherit" });
   const mb = statSync(p.dest).size / (1024 * 1024);
   console.log(p.dest, mb.toFixed(2), "MB");
-  if (mb > 5) throw new Error("over 5MB " + p.dest);
+  const cap = client ? 8 : 5;
+  if (mb > cap) throw new Error("over " + cap + "MB " + p.dest);
   videos.push({ src: p.dest.replace(/\\/g, "/"), poster: p.poster.replace(/\\/g, "/"), caption: p.caption });
 }
 

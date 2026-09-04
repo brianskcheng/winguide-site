@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -13,13 +13,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400&family=Noto+Sans+TC:wght@300;400&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/photos/vivid-violet-1-720.webp" imagesrcset="assets/photos/vivid-violet-1-720.webp 720w, assets/photos/vivid-violet-1-1440.webp 1440w" imagesizes="(max-width: 768px) 100vw, 33vw" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/photos/diamond-indigo-2-720.webp" imagesrcset="assets/photos/diamond-indigo-2-720.webp 720w, assets/photos/diamond-indigo-2-1440.webp 1440w" imagesizes="33vw" media="(min-width: 769px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/photos/white-daphne-3-720.webp" imagesrcset="assets/photos/white-daphne-3-720.webp 720w, assets/photos/white-daphne-3-1440.webp 1440w" imagesizes="33vw" media="(min-width: 769px)" fetchpriority="high" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/site.css" />
-  <script>try{if(localStorage.getItem("wg-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+  <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("wg-theme-v3")==="dark"?"dark":"light")}catch(e){}</script>
 </head>
 <body>
   <header class="nav">
-    <a class="nav__logo" id="logo" href="#hero">Win Guide</a>
+    <a class="nav__logo" id="logo" href="#hero" aria-label="Win Guide">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span id="logo-word">Win Guide</span>
+    </a>
     <nav class="nav__links">
       <a id="nav-why" href="#why">Why</a>
       <a id="nav-work" href="#work">The work</a>
@@ -73,24 +79,40 @@
         <p class="muted"><strong id="tes-name"></strong> — <span id="tes-role"></span></p>
       </blockquote>
       <div id="tes-video" class="clips" style="grid-template-columns:1fr;max-width:40rem"></div>
-      <p class="label" id="label-mono">Monograms</p>
-      <div class="band band--mono" id="monograms"></div>
     </div>
   </section>
 
-  <section class="section wrap" id="how">
-    <p class="label" id="label-how">How it works</p>
-    <h2 class="display" id="title-how">Measure. Cloth. Fit. Deliver.</h2>
-    <div class="steps" id="process"></div>
-    <p class="label" id="label-shop">The shop</p>
-    <div class="band" id="shop-band"></div>
-    <p class="label" id="label-mills">Mills</p>
-    <ul class="mills" id="mills"></ul>
-    <p class="label" id="label-cloth">Cloth, as posted 2021</p>
-    <div class="tiers" id="tiers"></div>
+  <section class="section wrap" id="monograms">
+    <p class="label" id="label-mono">Monograms</p>
+    <h2 class="display" id="title-mono">Thirty embroidery patterns</h2>
+    <div class="band band--mono" id="mono-band"></div>
   </section>
 
-  <section class="section section--alt" id="contact">
+  <section class="section section--alt" id="how">
+    <div class="wrap">
+      <p class="label" id="label-how">How it works</p>
+      <h2 class="display" id="title-how">Measure. Choose. Fit. Deliver.</h2>
+      <div class="steps" id="process"></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="shop">
+    <p class="label" id="label-shop">The shop</p>
+    <h2 class="display" id="title-shop">Hong Kong factory and storefront</h2>
+    <div class="band" id="shop-band"></div>
+  </section>
+
+  <section class="section section--alt" id="prices">
+    <div class="wrap">
+      <p class="label" id="label-cloth">Prices</p>
+      <h2 class="display" id="title-prices">Cloth prices</h2>
+      <div class="tiers" id="tiers"></div>
+      <p class="label" id="label-mills">Mills</p>
+      <ul class="mills" id="mills"></ul>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
     <div class="wrap">
       <p class="label" id="label-contact">Contact us now</p>
       <h2 class="display" id="enquire-heading">Enquire now</h2>
@@ -100,8 +122,6 @@
           <p class="muted" id="mtr"></p>
           <p id="hours-days"></p>
           <p class="muted" id="hours-closed"></p>
-          <p class="muted" id="pay"></p>
-          <p><a id="map-link" href="#">Map</a> · <a id="fb" href="#">Facebook</a> · <a id="ig" href="#">Instagram</a></p>
         </div>
         <div class="contact__reach">
           <div class="cta-row">
@@ -109,14 +129,14 @@
               <span class="btn__label" id="office-label">Call</span>
               <span class="btn__meta" id="office-meta">+852 2895 6868</span>
             </a>
-            <a class="btn" id="whatsapp" href="#">
-              <span class="btn__label" id="whatsapp-label">WhatsApp</span>
-              <span class="btn__meta" id="whatsapp-meta">+852 6050 7456</span>
-            </a>
-            <a class="btn btn--ghost" id="email" href="mailto:shirt@winguide.com.hk">
+            <a class="btn btn--ghost" id="email" href="mailto:shirt@winguide.com.hk?subject=Shirt%20enquiry&body=Hello%2C%0A%0AI%20would%20like%20to%20enquire%20about%20cloth%20and%20prices%20for%20a%20tailor-made%20shirt.%0A%0AName%3A%0APhone%3A%0A%0AThank%20you.">
               <span class="btn__label" id="email-label">Email</span>
               <span class="btn__meta" id="email-meta">shirt@winguide.com.hk</span>
             </a>
+          </div>
+          <div class="contact__meta">
+            <p class="muted" id="pay"></p>
+            <p><a id="map-link" href="#">Map</a> · <a id="fb" href="#">Facebook</a> · <a id="ig" href="#">Instagram</a></p>
           </div>
           <div id="form"></div>
         </div>
@@ -125,7 +145,32 @@
     </div>
   </section>
 
-  <footer class="foot">Win Guide Limited · 穎佳 · Causeway Bay · since 1960</footer>
+  <footer class="foot">
+    <div class="foot__brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <p class="foot__copy">Win Guide Limited · 穎佳 · Causeway Bay · since 1960</p>
+    </div>
+    <nav class="foot__links" id="foot-links" aria-label="Map, Facebook and Instagram">
+      <a class="foot__icon" id="foot-map" href="#" target="_blank" rel="noopener noreferrer" aria-label="Map">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M12 21s6.5-5.2 6.5-11a6.5 6.5 0 1 0-13 0c0 5.8 6.5 11 6.5 11z" />
+          <circle cx="12" cy="10" r="2.25" />
+        </svg>
+      </a>
+      <a class="foot__icon" id="foot-fb" href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
+          <path d="M15.1 8H13V6.5c0-.5.1-1.2 1.2-1.2H15V3h-2.2C10.2 3 9 4.8 9 6.8V8H7v2.5h2V21h3.1v-10.5h2.3L15.1 8z" />
+        </svg>
+      </a>
+      <a class="foot__icon" id="foot-ig" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3.5" y="3.5" width="17" height="17" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </footer>
   <button class="theme to-top" id="to-top" type="button" aria-hidden="true" tabindex="-1">Back to top</button>
   <script type="module" src="js/home.js"></script>
 </body>

@@ -1,4 +1,5 @@
 import { openZoom, prefetchHi } from "./zoom/index.js";
+import { paintChevron } from "./chevron/index.js";
 
 function reduced() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -16,16 +17,30 @@ function applyImg(img, photo, alt, high) {
   img.width = photo.w || 720;
   img.height = photo.h || 480;
   img.decoding = "async";
-  if (high) {
-    img.loading = "eager";
-    img.fetchPriority = "high";
-  } else {
-    img.loading = "lazy";
-  }
+  img.loading = "eager";
+  if (high) img.fetchPriority = "high";
 }
 
 function prefetch(photo) {
   prefetchHi(photo);
+}
+
+export function preloadCover(sets) {
+  const first = sets?.[0];
+  if (!first?.length) return;
+  const photos = phone() ? [first[0]] : first.slice(0, 3);
+  for (const photo of photos) {
+    if (!photo?.src) continue;
+    if (document.querySelector(`link[rel="preload"][href="${photo.src}"]`)) continue;
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "image";
+    link.href = photo.src;
+    if (photo.srcset) link.imageSrcset = photo.srcset;
+    link.imageSizes = phone() ? "100vw" : "33vw";
+    link.fetchPriority = "high";
+    document.head.appendChild(link);
+  }
 }
 
 export function mountCover(root, sets, lang, t, labels = {}) {
@@ -46,11 +61,11 @@ export function mountCover(root, sets, lang, t, labels = {}) {
   const prev = document.createElement("button");
   prev.className = "btn btn--ghost";
   prev.type = "button";
-  prev.textContent = lang === "zh" ? "上一組" : "Prev";
+  paintChevron(prev, "prev", lang === "zh" ? "上一組" : "Previous");
   const next = document.createElement("button");
   next.className = "btn btn--ghost";
   next.type = "button";
-  next.textContent = lang === "zh" ? "下一組" : "Next";
+  paintChevron(next, "next", lang === "zh" ? "下一組" : "Next");
   const dots = document.createElement("div");
   dots.className = "cover__dots";
   nav.append(prev, dots, next);
@@ -73,9 +88,11 @@ export function mountCover(root, sets, lang, t, labels = {}) {
     const img = document.createElement("img");
     img.dataset.key = photo.src;
     applyImg(img, photo, alt, high);
+    el.appendChild(img);
+    let shown = false;
     const reveal = () => {
-      if (el._gen !== gen) return;
-      el.appendChild(img);
+      if (shown || el._gen !== gen) return;
+      shown = true;
       requestAnimationFrame(() => img.classList.add("is-on"));
       for (const old of [...el.querySelectorAll("img")]) {
         if (old === img) continue;
@@ -87,8 +104,8 @@ export function mountCover(root, sets, lang, t, labels = {}) {
         else setTimeout(drop, 800);
       }
     };
-    if (typeof img.decode === "function") img.decode().then(reveal, reveal);
-    else if (img.complete) reveal();
+    if (img.complete) reveal();
+    else if (typeof img.decode === "function") img.decode().then(reveal, reveal);
     else {
       img.addEventListener("load", reveal, { once: true });
       img.addEventListener("error", reveal, { once: true });
@@ -140,7 +157,7 @@ export function mountCover(root, sets, lang, t, labels = {}) {
     if (phone()) {
       show(frames[0], set[0], t(set[0].caption, lang), index === 0);
     } else {
-      set.forEach((photo, i) => show(frames[i], photo, t(photo.caption, lang), index === 0 && i === 0));
+      set.forEach((photo, i) => show(frames[i], photo, t(photo.caption, lang), index === 0));
     }
     const nxt = sets[(index + 1) % n];
     const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));

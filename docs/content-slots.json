@@ -13,7 +13,7 @@
   },
   "process": [
     { "en": "Measure", "zh": "量度" },
-    { "en": "Choose cloth", "zh": "選布" },
+    { "en": "Choose", "zh": "選布" },
     { "en": "Fit", "zh": "試身" },
     { "en": "Deliver", "zh": "交付" }
   ],
@@ -22,8 +22,8 @@
     "instagram": ""
   },
   "contact": {
-    "whatsapp": "",
     "phone": "",
+    "email": "",
     "address": "Hong Kong",
     "mapQuery": "Hong Kong"
   },

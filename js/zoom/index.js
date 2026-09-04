@@ -1,3 +1,5 @@
+import { paintChevron } from "../chevron/index.js";
+
 const MIN = 1;
 const MAX = 4;
 
@@ -149,15 +151,27 @@ function ensure() {
     }
   });
 
+  function toggleZoom() {
+    if (scale > 1.01) resetView();
+    else {
+      scale = 2.2;
+      apply();
+    }
+  }
+
+  let ignoreClickUntil = 0;
+  function skipFollowingClick() {
+    ignoreClickUntil = performance.now() + 400;
+  }
+
   stage.addEventListener("pointerdown", (e) => {
-    stage.setPointerCapture(e.pointerId);
+    if (e.pointerType === "mouse" && e.button !== 0) return;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     didDrag = false;
-    if (pointers.size === 1) {
-      dragging = scale > 1.01;
-      lastX = e.clientX;
-      lastY = e.clientY;
-    } else if (pointers.size === 2) {
+    lastX = e.clientX;
+    lastY = e.clientY;
+    if (pointers.size === 1) dragging = false;
+    else if (pointers.size === 2) {
       const [a, b] = [...pointers.values()];
       pinch0 = Math.hypot(a.x - b.x, a.y - b.y);
       scale0 = scale;
@@ -180,10 +194,18 @@ function ensure() {
       apply();
       return;
     }
-    if (!dragging) return;
     const dx = e.clientX - lastX;
     const dy = e.clientY - lastY;
-    if (Math.abs(dx) + Math.abs(dy) > 3) didDrag = true;
+    if (scale <= 1.01 || Math.abs(dx) + Math.abs(dy) <= 3) return;
+    if (!dragging) {
+      dragging = true;
+      try {
+        stage.setPointerCapture(e.pointerId);
+      } catch {
+        /* capture is optional */
+      }
+    }
+    didDrag = true;
     tx += dx;
     ty += dy;
     lastX = e.clientX;
@@ -191,13 +213,20 @@ function ensure() {
     apply();
   });
   const endPointer = (e) => {
+    const tracked = pointers.has(e.pointerId);
     pointers.delete(e.pointerId);
     if (pointers.size < 2) pinch0 = 0;
     if (pointers.size === 0) dragging = false;
+    if (!tracked || e.type !== "pointerup" || pointers.size) return;
+    skipFollowingClick();
+    if (didDrag) {
+      didDrag = false;
+      return;
+    }
+    toggleZoom();
   };
   stage.addEventListener("pointerup", endPointer);
   stage.addEventListener("pointercancel", endPointer);
-  stage.addEventListener("pointerleave", endPointer);
 
   stage.addEventListener("wheel", (e) => {
     e.preventDefault();
@@ -213,20 +242,12 @@ function ensure() {
 
   stage.addEventListener("click", (e) => {
     e.stopPropagation();
+    if (performance.now() < ignoreClickUntil) return;
     if (didDrag) {
       didDrag = false;
       return;
     }
-    if (e.target !== img) {
-      close();
-      return;
-    }
-    if (scale > 1.01) {
-      resetView();
-    } else {
-      scale = 2.2;
-      apply();
-    }
+    toggleZoom();
   });
 }
 
@@ -236,8 +257,8 @@ export function openZoom(opts) {
   onClose = opts.onClose || null;
   closeBtn.textContent = opts.close || "Close";
   hintEl.textContent = opts.hint || "";
-  prevBtn.textContent = opts.prev || "Previous";
-  nextBtn.textContent = opts.next || "Next";
+  paintChevron(prevBtn, "prev", opts.prev || "Previous");
+  paintChevron(nextBtn, "next", opts.next || "Next");
 
   if (opts.photos?.length) {
     gallery = opts.photos;

@@ -42,6 +42,11 @@
   --hover-scale: 1.02;
 }
 
+html[lang="zh-Hant"] {
+  --leading-tight: 1.6;
+  --leading-body: 1.85;
+}
+
 [data-theme="dark"] {
   --bg: #16130f;
   --bg-alt: #1e1a15;
