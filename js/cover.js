@@ -1,3 +1,5 @@
+import { openZoom, prefetchHi } from "./zoom/index.js";
+
 function reduced() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
@@ -23,13 +25,10 @@ function applyImg(img, photo, alt, high) {
 }
 
 function prefetch(photo) {
-  if (!photo?.src) return;
-  const img = new Image();
-  if (photo.srcset) img.srcset = photo.srcset;
-  img.src = photo.src;
+  prefetchHi(photo);
 }
 
-export function mountCover(root, sets, lang, t) {
+export function mountCover(root, sets, lang, t, labels = {}) {
   if (!root || !sets?.length) return;
   const host = root.parentElement || root;
   host.querySelector(".cover__nav")?.remove();
@@ -55,18 +54,19 @@ export function mountCover(root, sets, lang, t) {
   const dots = document.createElement("div");
   dots.className = "cover__dots";
   nav.append(prev, dots, next);
-  const caption = document.createElement("p");
-  caption.className = "caption cover__caption";
-  caption.setAttribute("aria-live", "polite");
   root.after(nav);
-  nav.after(caption);
 
   let index = 0;
   let timer = 0;
+  let zoomed = false;
+  let swiped = false;
 
   function show(el, photo, alt, high) {
     if (!photo) return;
-    if (photo.lqip) el.style.backgroundImage = `url("${photo.lqip}")`;
+    el._photo = photo;
+    el.setAttribute("role", "button");
+    el.tabIndex = 0;
+    el.setAttribute("aria-label", `${labels.open || "View larger"}: ${alt}`);
     const current = el.querySelector("img.is-on");
     if (current && current.getAttribute("src") === photo.src) return;
     const img = document.createElement("img");
@@ -79,6 +79,24 @@ export function mountCover(root, sets, lang, t) {
       current.classList.remove("is-on");
       setTimeout(() => current.remove(), reduced() ? 0 : 800);
     }
+  }
+
+  function openFrame(el) {
+    const photo = el._photo;
+    if (!photo) return;
+    zoomed = true;
+    clearInterval(timer);
+    openZoom({
+      photo,
+      alt: t(photo.caption, lang),
+      caption: "",
+      close: labels.close || "Close",
+      hint: labels.hint || "",
+      onClose: () => {
+        zoomed = false;
+        arm();
+      },
+    });
   }
 
   function paint() {
@@ -101,10 +119,8 @@ export function mountCover(root, sets, lang, t) {
     const set = sets[index];
     if (phone()) {
       show(frames[0], set[0], t(set[0].caption, lang), index === 0);
-      caption.textContent = t(set[0].caption, lang);
     } else {
       set.forEach((photo, i) => show(frames[i], photo, t(photo.caption, lang), index === 0 && i === 0));
-      caption.textContent = set.map((p) => t(p.caption, lang)).join(" · ");
     }
     const nxt = sets[(index + 1) % n];
     const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
@@ -119,21 +135,43 @@ export function mountCover(root, sets, lang, t) {
 
   function arm() {
     clearInterval(timer);
-    if (reduced()) return;
+    if (reduced() || zoomed) return;
     timer = setInterval(() => go(1), 6000);
   }
+
+  frames.forEach((el) => {
+    el.onclick = () => {
+      if (swiped) {
+        swiped = false;
+        return;
+      }
+      openFrame(el);
+    };
+    el.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openFrame(el);
+      }
+    };
+    el.onmouseenter = () => prefetchHi(el._photo);
+  });
 
   prev.onclick = () => go(-1);
   next.onclick = () => go(1);
   root.addEventListener("mouseenter", () => clearInterval(timer));
-  root.addEventListener("mouseleave", arm);
+  root.addEventListener("mouseleave", () => {
+    if (!zoomed) arm();
+  });
   let startX = 0;
   root.addEventListener("touchstart", (e) => {
     startX = e.changedTouches[0].clientX;
   }, { passive: true });
   root.addEventListener("touchend", (e) => {
     const dx = e.changedTouches[0].clientX - startX;
-    if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 40) {
+      swiped = true;
+      go(dx < 0 ? 1 : -1);
+    }
   });
 
   paint();

@@ -77,8 +77,8 @@ const SHIRT_COPY = {
   "Vivid Violet": {
     zhName: "鮮明紫",
     hook: {
-      en: "High quality cotton. Custom-made. Professional tailors. Competitive pricing. Sixty years of experience.",
-      zh: "優質純棉。度身訂造。專業裁縫。價錢公道。六十多年經驗。",
+      en: "Purple stripe on white. Floral inner collar, then your mark on the cuff.",
+      zh: "白底紫條。領座內側花卉布，袖口再繡上你的記號。",
     },
     specs: [
       { en: "100% cotton", zh: "百分百純棉" },
@@ -441,15 +441,15 @@ const coverSets = [
 
 const whyPhoto = {
   fabrics: claimCaption(/Wall of cloth/i, "why-cloths"),
-  collars: claimCaption(/Shop floor with collar styles/i, "why-collars"),
+  collars: claimCaption(/Mandarin collar and rounded cuff/i, "why-collars"),
   made: claimCaption(/Sewing a striped cloth on an industrial/i, "why-made"),
   people: claimCaption(/White tailored shirt on a stone ledge/i, "why-people"),
 };
 
 const processPhoto = {
-  measure: claimCaption(/Cutting tables, collar display/i, "process-measure"),
+  measure: claimCaption(/Contrast-collar shirts on the cutting table/i, "process-measure"),
   cloth: claimCaption(/Shelves labelled Thomas Mason/i, "process-cloth"),
-  fit: claimCaption(/Service counter with light blue bolts/i, "process-fit"),
+  fit: claimCaption(/Pressing a white dress shirt/i, "process-fit"),
   deliver: claimCaption(/Three folded shirts beside a tailor/i, "process-deliver"),
 };
 
@@ -457,8 +457,8 @@ const workshop = [claimCaption(/Cutters and sewers at work/i, "workshop")].filte
 const storefront = [claimCaption(/Island Beverley workshop-shop/i, "shop")].filter(Boolean);
 const monograms = [
   claimCaption(/Stacked cuffs embroidered MIRROR/i, "mono-1"),
-  claimCaption(/MIRROR monogram on a light check/i, "mono-2"),
-  claimCaption(/ERROR monogram on light blue diamond/i, "mono-3"),
+  claimCaption(/Joyce monogram/i, "mono-2"),
+  claimCaption(/B\.C\. monogram/i, "mono-3"),
 ].filter(Boolean);
 
 const featured = FEATURED_IDS.map((id) => shirts.find((s) => s.id === id)).filter(Boolean);
@@ -482,12 +482,16 @@ const content = {
     zh: "度身訂造嚟 Win Guide，一著啱身變終極 winning guy。",
   },
   since: {
-    en: "Win Guide since 1960",
-    zh: "穎佳 · 始於一九六零",
+    en: "Since 1960",
+    zh: "始於一九六零",
+  },
+  origin: {
+    en: "Made in Hong Kong",
+    zh: "香港製造",
   },
   story: {
-    en: "Professional tailor-made shirts in Causeway Bay. More than sixty years, three hundred cloths, Italian, English and Japanese mills, cut and sewn in Hong Kong.",
-    zh: "銅鑼灣專業度身訂造恤衫。六十多年、三百多款布料，意大利、英國、日本廠布，一律香港製造。",
+    en: "Tailor-made shirts in Causeway Bay. Come in and get measured.",
+    zh: "銅鑼灣度身訂造恤衫。到店量身即可。",
   },
   nav: {
     why: { en: "Why", zh: "為甚麼" },
@@ -502,24 +506,24 @@ const content = {
   },
   why: [
     {
-      title: { en: "300+ cloths", zh: "三百多款布料" },
-      body: { en: "Italian, English and Japanese mills. Thomas Mason, Albini, Alumo, S.I.C. Tess.", zh: "意大利、英國、日本廠布。Thomas Mason、Albini、Alumo、S.I.C. Tess。" },
-      photo: whyPhoto.fabrics,
+      title: { en: "Dress to impress", zh: "著得體，第一印象" },
+      body: { en: "Job interview, client meeting, a first date. Walk in looking like you meant it.", zh: "見工、見客、第一次約會。走進門，人看起來就是認真的。" },
+      photo: whyPhoto.people,
     },
     {
-      title: { en: "27 collar styles", zh: "二十七種領型" },
-      body: { en: "Spread, hidden-button, wing-tip, mandarin, mini-point. See them on the shop wall.", zh: "方領、暗扣尖領、翼領、企領、細尖領。舖內牆上可看。" },
+      title: { en: "Guaranteed fit, made for you", zh: "保證合身，專為你造" },
+      body: { en: "Measured for you, then cloth, collar, buttons and embroidery — an ordinary shirt becomes yours.", zh: "按你的身形量度，再選布、領型、鈕扣與刺繡。一件普通恤衫，變成真正屬於你的一件。" },
       photo: whyPhoto.collars,
     },
     {
-      title: { en: "Made in Hong Kong", zh: "香港製造" },
-      body: { en: "Cut and sewn here. Global ordering and worldwide delivery if you cannot visit.", zh: "在此裁剪車縫。不能到店亦可全球訂造、全球送貨。" },
-      photo: whyPhoto.made,
+      title: { en: "Great value for money", zh: "超值，真材實料" },
+      body: { en: "Three hundred-plus mill cloths, experienced tailors, about 20 to 30 percent below typical Hong Kong quotes for the same cloth.", zh: "三百多款廠布、經驗裁縫，同級布料約低兩至三成。" },
+      photo: whyPhoto.fabrics,
     },
     {
-      title: { en: "Men and women", zh: "男裝女裝" },
-      body: { en: "The same cloth, the same collar wall, measured for the person in front of us.", zh: "同一批布、同一面領牆，按眼前這個人量。" },
-      photo: whyPhoto.people,
+      title: { en: "A factory still in Hong Kong", zh: "工場仍在香港" },
+      body: { en: "A local factory and craft since 1960. Shirtmaking like this is rare now.", zh: "本地工場，手藝始於一九六零。這樣的恤衫工藝，現時已少見。" },
+      photo: whyPhoto.made,
     },
   ],
   shirts: featured,
@@ -534,14 +538,14 @@ const content = {
   ],
   process: [
     { title: { en: "Measure", zh: "量度" }, body: { en: "In the Causeway Bay shop. Bring a shirt that fits if you like.", zh: "銅鑼灣舖內量身。可帶一件合身的舊恤衫。" }, photo: processPhoto.measure },
-    { title: { en: "Choose cloth", zh: "選布" }, body: { en: "Three hundred-plus bolts. Cotton, linen, silk. We will say what the cloth will do.", zh: "三百多卷布。棉、麻、絲。我們會說明布的特性。" }, photo: processPhoto.cloth },
-    { title: { en: "Fit", zh: "試身" }, body: { en: "Collar, cuff, placket, monogram. Then a fitting before the final sew.", zh: "領、袖、門襟、刺繡。車縫前再試身。" }, photo: processPhoto.fit },
+    { title: { en: "Choose cloth", zh: "選布" }, body: { en: "We help you pick cotton, linen or silk for the climate and the job.", zh: "我們按氣候與場合，幫你選棉、麻或絲。" }, photo: processPhoto.cloth },
+    { title: { en: "Fit", zh: "試身" }, body: { en: "A fitting before the final sew. We mark what to change.", zh: "車縫前再試身。不合的地方，我們會標出來改。" }, photo: processPhoto.fit },
     { title: { en: "Deliver", zh: "交付" }, body: { en: "Collect in shop, or we send worldwide.", zh: "到店取件，或全球送貨。" }, photo: processPhoto.deliver },
   ],
   fabrics: [
     { name: { en: "Polyester-cotton", zh: "滌棉" }, price: "HK$390", note: { en: "Everyday cloth. As posted 2021; confirm in store.", zh: "日常布料。二零二一年刊出，到店確認現價。" } },
     { name: { en: "100% cotton", zh: "純棉" }, price: "HK$530+", note: { en: "Core business shirts.", zh: "主力商務恤衫。" } },
-    { name: { en: "Thomas Mason Italian / English cotton", zh: "Thomas Mason 意英純棉" }, price: "HK$760+", note: { en: "About 20 to 30 percent below typical Hong Kong quotes for the same cloth.", zh: "同級布料約低兩至三成。" } },
+    { name: { en: "Thomas Mason Italian / English cotton", zh: "Thomas Mason 意英純棉" }, price: "HK$760+", note: { en: "Italian and English mill cotton. Confirm in store.", zh: "意大利與英國廠棉。到店確認現價。" } },
   ],
   payments: [
     { en: "Octopus", zh: "八達通" },
@@ -572,10 +576,8 @@ const content = {
       zh: "星期一至六上午十時至晚上七時四十五分。星期日及公眾假期休息。",
     },
     office: "+852 2895 6868",
-    office2: "+852 2576 8492",
     fax: "+852 2895 3322",
     tel: "+85228956868",
-    tel2: "+85225768492",
     whatsapp: "+852 6050 7456",
     whatsappTel: "+85260507456",
     whatsappName: { en: "Eddie Cheng, Director", zh: "鄭先生，董事" },
@@ -614,9 +616,12 @@ const content = {
     shop: { en: "The shop", zh: "舖面" },
     mills: { en: "Mills", zh: "布廠" },
     cloth: { en: "Cloth, as posted 2021", zh: "布料價錢（二零二一年刊出）" },
-    film: { en: "Film", zh: "影片" },
     contact: { en: "Contact us now", zh: "立即聯絡" },
     map: { en: "Map", zh: "地圖" },
+    zoomOpen: { en: "View larger", zh: "放大相片" },
+    zoomClose: { en: "Close", zh: "關閉" },
+    zoomHint: { en: "Scroll or pinch to zoom. Drag to move.", zh: "滾動或兩指放大，拖移畫面。" },
+    toTop: { en: "Back to top", zh: "返回頁頂" },
   },
 };
 

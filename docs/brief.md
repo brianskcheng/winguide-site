@@ -6,7 +6,7 @@ Bespoke tailor-made shirts. Hong Kong. 穎佳. Since 1960.
 
 - Store: Rm 1204, 12/F Island Beverley, 1 Great George Street, Causeway Bay (opposite Sogo) / 銅鑼灣金百利12樓1204室
 - MTR: Causeway Bay Exit E, turn right
-- Office: +852 2895 6868 and +852 2576 8492
+- Office: +852 2895 6868
 - Fax: +852 2895 3322
 - WhatsApp: Eddie Cheng (Director) +852 6050 7456
 - Email: shirt@winguide.com.hk
@@ -19,7 +19,7 @@ Bespoke tailor-made shirts. Hong Kong. 穎佳. Since 1960.
 
 ## Site
 
-One landing page, one `content.json`, one token file. Light paper field, warm dark toggle, Cormorant display, Inter body, one brass accent. Six shirt case studies. Photos are trimmed WebP with LQIP; no photo is reused.
+One landing page, one `content.json`, one token file. Light paper field, warm dark toggle, Cormorant display, Inter body, one brass accent. Why is four reasons to buy (first impression, fit, value, Hong Kong factory). Six shirt case studies. Photos are trimmed WebP with LQIP; no photo is reused.
 
 ## Out of scope
 

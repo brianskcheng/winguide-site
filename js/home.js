@@ -4,6 +4,8 @@ import { mountCover } from "./cover.js";
 import { bindNav } from "./nav.js";
 import { bindReveal } from "./reveal.js";
 import { mountForm } from "./form.js";
+import { hiRes, openZoom } from "./zoom/index.js";
+import { bindToTop, labelToTop } from "./back-to-top/index.js";
 
 const data = await loadContent();
 bindTheme();
@@ -19,23 +21,24 @@ function imgTag(photo, lang, opts = {}) {
   const high = Boolean(opts.high);
   const sizes = opts.sizes || "(max-width: 768px) 100vw, 50vw";
   const srcset = photo.srcset ? ` srcset="${esc(photo.srcset)}"` : "";
-  const lqip = photo.lqip ? ` style="--ratio:${ratioVar(photo)};background-image:url('${photo.lqip}')"` : ` style="--ratio:${ratioVar(photo)}"`;
-  return `<img class="media" src="${esc(photo.src)}"${srcset} sizes="${esc(sizes)}" alt="${alt}" width="${photo.w || 720}" height="${photo.h || 480}" decoding="async"${lazy ? ' loading="lazy"' : ' loading="eager"'}${high ? ' fetchpriority="high"' : ""}${lqip} />`;
+  const lqip = ` style="--ratio:${ratioVar(photo)}"`;
+  const full = hiRes(photo);
+  const dataFull = full ? ` data-full="${esc(full)}"` : "";
+  const cls = opts.className || "media";
+  const zoomClass = opts.zoom === false ? "" : " media--zoom";
+  return `<img class="${cls}${zoomClass}" src="${esc(photo.src)}"${srcset} sizes="${esc(sizes)}" alt="${alt}" width="${photo.w || 720}" height="${photo.h || 480}" decoding="async"${lazy ? ' loading="lazy"' : ' loading="eager"'}${high ? ' fetchpriority="high"' : ""}${lqip}${dataFull} />`;
 }
 
 function figure(photo, lang, opts = {}) {
   if (!photo) return "";
-  return `<figure>
-    ${imgTag(photo, lang, opts)}
-    <figcaption class="caption">${esc(t(photo.caption, lang))}</figcaption>
-  </figure>`;
+  return `<figure>${imgTag(photo, lang, opts)}</figure>`;
 }
 
 function workPhotos(s, lang) {
   const primary = s.photos[0];
   const rest = s.photos.slice(1);
   const thumbs = rest.length
-    ? `<div class="thumbs">${rest.map((p) => `<button type="button" data-src="${esc(p.src)}">${imgTag(p, lang, { sizes: "72px" })}</button>`).join("")}</div>`
+    ? `<div class="thumbs">${rest.map((p) => `<button type="button">${imgTag(p, lang, { sizes: "72px", zoom: false, className: "thumb" })}</button>`).join("")}</div>`
     : "";
   return `<div data-work-photos="${esc(s.id)}">${figure(primary, lang, { sizes: "(max-width: 768px) 100vw, 50vw" })}${thumbs}</div>`;
 }
@@ -78,7 +81,6 @@ function ldjson() {
 function bindThumbs() {
   for (const root of document.querySelectorAll("[data-work-photos]")) {
     const main = root.querySelector("figure img");
-    const cap = root.querySelector("figcaption");
     root.querySelectorAll(".thumbs button").forEach((btn) => {
       btn.onclick = () => {
         const img = btn.querySelector("img");
@@ -88,26 +90,53 @@ function bindThumbs() {
         const swapAlt = main.alt;
         const swapW = main.width;
         const swapH = main.height;
+        const swapFull = main.getAttribute("data-full");
         main.src = img.src;
         main.srcset = img.srcset;
         main.alt = img.alt;
         main.width = img.width;
         main.height = img.height;
+        if (img.hasAttribute("data-full")) main.setAttribute("data-full", img.getAttribute("data-full"));
         img.src = swapSrc;
         img.srcset = swapSrcset;
         img.alt = swapAlt;
         img.width = swapW;
         img.height = swapH;
-        if (cap) cap.textContent = main.alt;
+        if (swapFull) img.setAttribute("data-full", swapFull);
       };
     });
   }
 }
 
+function zoomLabels(lang) {
+  return {
+    close: t(data.ui.zoomClose, lang),
+    open: t(data.ui.zoomOpen, lang),
+    hint: t(data.ui.zoomHint, lang),
+  };
+}
+
+function bindPhotoZoom(lang) {
+  const labels = zoomLabels(lang);
+  document.querySelectorAll("img.media--zoom[data-full]").forEach((el) => {
+    el.onclick = () => {
+      openZoom({
+        src: el.getAttribute("data-full"),
+        alt: el.alt,
+        caption: "",
+        close: labels.close,
+        hint: labels.hint,
+      });
+    };
+  });
+}
+
 function render(lang) {
   fillNav(data, lang);
-  pageShell(`${t(data.since, lang)} — ${t(data.brand, lang)}`);
+  labelToTop(t(data.ui.toTop, lang));
+  pageShell(`${t(data.wordmark, lang)} · ${t(data.since, lang)} — ${t(data.brand, lang)}`);
   document.getElementById("since").textContent = t(data.since, lang);
+  document.getElementById("origin").textContent = t(data.origin, lang);
   document.getElementById("tagline").textContent = t(data.tagline, lang);
   document.getElementById("story").textContent = t(data.story, lang);
   document.getElementById("cta-hero").textContent = t(data.cta.enquire, lang);
@@ -123,10 +152,9 @@ function render(lang) {
   document.getElementById("label-shop").textContent = t(data.ui.shop, lang);
   document.getElementById("label-mills").textContent = t(data.ui.mills, lang);
   document.getElementById("label-cloth").textContent = t(data.ui.cloth, lang);
-  document.getElementById("label-film").textContent = t(data.ui.film, lang);
   document.getElementById("label-contact").textContent = t(data.ui.contact, lang);
-  document.getElementById("og-title").setAttribute("content", t(data.since, lang));
-  document.getElementById("og-desc").setAttribute("content", t(data.story, lang));
+  document.getElementById("og-title").setAttribute("content", `${t(data.wordmark, lang)} · ${t(data.since, lang)}`);
+  document.getElementById("og-desc").setAttribute("content", `${t(data.origin, lang)}. ${t(data.story, lang)}`);
 
   const why = document.getElementById("why-grid");
   why.innerHTML = data.why
@@ -167,7 +195,8 @@ function render(lang) {
   const how = document.getElementById("process");
   how.innerHTML = data.process
     .map(
-      (step) => `<article class="reveal">
+      (step, i) => `<article class="step reveal">
+        <p class="step__n">${String(i + 1).padStart(2, "0")}</p>
         ${figure(step.photo, lang, { sizes: "(max-width: 768px) 100vw, 25vw" })}
         <h3>${esc(t(step.title, lang))}</h3>
         <p class="muted">${esc(t(step.body, lang))}</p>
@@ -182,11 +211,6 @@ function render(lang) {
   document.getElementById("tiers").innerHTML = data.fabrics
     .map((f) => `<article class="tier"><p class="muted">${esc(t(f.name, lang))}</p><strong>${esc(f.price)}</strong><p>${esc(t(f.note, lang))}</p></article>`)
     .join("");
-  document.getElementById("clips").innerHTML = (data.videos || [])
-    .map(
-      (v) => `<figure><video controls preload="metadata" poster="${esc(v.poster)}" src="${esc(v.src)}"></video><figcaption class="caption">${esc(t(v.caption, lang))}</figcaption></figure>`
-    )
-    .join("");
 
   document.getElementById("hours-days").textContent = t(data.hours.days, lang);
   document.getElementById("hours-closed").textContent = t(data.hours.closed, lang);
@@ -197,9 +221,6 @@ function render(lang) {
   const office = document.getElementById("office");
   office.href = `tel:${data.visit.tel}`;
   office.textContent = `${t(data.cta.call, lang)} · ${data.visit.office}`;
-  const office2 = document.getElementById("office2");
-  office2.href = `tel:${data.visit.tel2}`;
-  office2.textContent = data.visit.office2;
   const wa = document.getElementById("whatsapp");
   wa.href = `https://wa.me/${data.visit.whatsappTel.replace("+", "")}`;
   wa.textContent = `${t(data.cta.whatsapp, lang)} · ${t(data.visit.whatsappName, lang)} ${data.visit.whatsapp}`;
@@ -214,11 +235,13 @@ function render(lang) {
   document.getElementById("enquire-heading").textContent = t(data.enquiry.heading, lang);
   mountForm(document.getElementById("form"), data, lang);
 
-  mountCover(document.getElementById("cover-root"), data.cover.sets, lang, t);
+  mountCover(document.getElementById("cover-root"), data.cover.sets, lang, t, zoomLabels(lang));
 
+  bindPhotoZoom(lang);
   bindReveal();
 }
 
 ldjson();
 bindLang(render);
 bindNav();
+bindToTop();

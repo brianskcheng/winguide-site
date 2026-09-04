@@ -34,16 +34,20 @@ Accent is for links, focus rings, and the one primary button. No extra colour. N
 
 ## Layout
 
-60px fixed nav, 1140px cap, section padding 3–4.5rem, no radius, no shadow, 1px hairlines, 0.3s ease.
+60px fixed nav, 1140px cap, section padding 3–4.5rem, no radius, no shadow, 1px hairlines, 0.3s ease. After the first scroll, a ghost **Back to top** control sits bottom-right; it uses the same chrome as Dark/Light.
 
-Hero is one band: copy left, triptych right. On phones it stacks so the headline and the first slide are both on screen.
+Hero is one band: copy left, triptych right. On phones it stacks so the headline and the first slide are both on screen. Photos keep their own ratio (`object-fit: contain`). There are no captions under photos; alt text stays in `content.json`.
 
-- Cover frames: 3 / 2, edge to edge, numbered tabs 1–4. One portrait on phones.
-- Work and Why: one image, text on the other side, alternating.
-- Clips: 16 / 9.
-- Monograms: square box, `object-fit: contain`, so the full stitch reads.
-- `--img-max-h: min(52vh, 28rem)` so no image owns the viewport.
+Hero lockup sits above the tagline: muted **Since 1960**, then brass **Made in Hong Kong** (display serif, accent colour), hairlines above and below. Same tokens; no extra colour.
+
+- Cover frames: shared height, `object-fit: contain`, numbered tabs 1–4. One portrait on phones.
+- Work and Why: one image, text on the other side, alternating. Full photo visible; no crop.
+- Why is four reasons to buy: first impression, guaranteed fit, value for money, Hong Kong factory. Mill names, posted prices, and visit steps sit further down.
+- Clips: 16 / 9 (testimonial video only).
+- Monograms: three distinct cuff photos, square box, `object-fit: contain`.
+- `--img-max-h: min(64vh, 36rem)` so portraits stay readable without clipping.
 - Cover tabs are numbered 1–4, not dots.
+- How it works: numbered 01–04, unique photos, 4 / 2 / 1 columns.
 
 ## Images
 
@@ -53,11 +57,15 @@ Pipeline: detect white bars on a 160px probe → crop → WebP at 720w and 1440w
 
 A photo is claimed once. Cover, Why, process, shirts, shop and monograms share one pool. Duplicate `src` or `caption.en` fails the build.
 
+Click a photo to open that same picture’s 1440 WebP, then scroll or pinch to zoom. The viewer never loads the 720 thumbnail, and never another slot’s file.
+
 Show six shirt case studies, not the full catalogue.
 
 ## Page order
 
 Hero (copy + slideshow) → Why → The work → Testimonials → How it works → Contact us now.
+
+No Film gallery. The client video stays under Testimonials. Enquire splits visit details and map on the left from call / WhatsApp / email and the form on the right.
 
 ## Do / do not
 

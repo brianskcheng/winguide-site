@@ -35,7 +35,7 @@
 
   --nav-height: 60px;
   --max-width: 1140px;
-  --img-max-h: min(52vh, 28rem);
+  --img-max-h: min(64vh, 36rem);
   --radius: 0;
   --hairline: 1px;
   --transition: 0.3s ease;

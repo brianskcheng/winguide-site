@@ -59,11 +59,19 @@ test("single landing page with the agreed section order", () => {
 
 test("hero says since 1960 and tagline is bilingual", () => {
   const content = JSON.parse(read("content.json"));
+  const html = read("index.html");
   assert.match(content.since.en, /1960/);
   assert.match(content.since.zh, /一九六零/);
+  assert.match(content.origin.en, /Hong Kong/i);
+  assert.match(content.origin.zh, /香港製造/);
   assert.match(content.tagline.en, /winning guy/i);
   assert.match(content.tagline.zh, /度身訂造/);
   assert.notEqual(content.tagline.en, content.tagline.zh);
+  assert.match(html, /id="since"/);
+  assert.match(html, /id="origin"/);
+  assert.match(html, /hero__lockup/);
+  assert.match(read("css/site.css"), /\.hero__origin/);
+  assert.match(read("js/home.js"), /data\.origin/);
 });
 
 test("every bilingual string differs when it contains English words", () => {
@@ -101,13 +109,16 @@ test("six case studies with unique photos and no empty specs", () => {
   }
 });
 
-test("hours, both office numbers, WhatsApp, email", () => {
+test("hours, one office number, WhatsApp, email", () => {
   const v = JSON.parse(read("content.json")).visit;
   const hours = JSON.parse(read("content.json")).hours;
   assert.match(hours.days.en, /10:00/);
   assert.match(hours.closed.en, /Sunday/);
   assert.match(v.office, /2895 6868/);
-  assert.match(v.office2, /2576 8492/);
+  assert.equal(v.office2, undefined);
+  assert.equal(v.tel2, undefined);
+  assert.equal(read("index.html").includes("office2"), false);
+  assert.equal(read("js/home.js").includes("office2"), false);
   assert.match(v.whatsapp, /6050 7456/);
   assert.equal(v.email, "shirt@winguide.com.hk");
   assert.match(v.address.en, /Island Beverley/);
@@ -145,6 +156,38 @@ test("cover has four trios, why has four, process has photos", () => {
   assert.equal((c.storefront || []).length, 1);
 });
 
+test("why sells four reasons and value is not repeated downstream", () => {
+  const c = JSON.parse(read("content.json"));
+  assert.deepEqual(
+    c.why.map((w) => w.title.en),
+    [
+      "Dress to impress",
+      "Guaranteed fit, made for you",
+      "Great value for money",
+      "A factory still in Hong Kong",
+    ]
+  );
+  const value = c.why[2].body.en;
+  assert.match(value, /Three hundred-plus/);
+  assert.match(value, /experienced tailors/);
+  assert.match(value, /20 to 30 percent/);
+  assert.doesNotMatch(value, /Thomas Mason|Albini|Alumo|S\.I\.C|HK\$/);
+  const rest = JSON.stringify({
+    story: c.story,
+    shirts: c.shirts,
+    process: c.process,
+    mills: c.mills,
+    fabrics: c.fabrics,
+  });
+  assert.doesNotMatch(rest, /20 to 30 percent/);
+  assert.doesNotMatch(rest, /Job interview/);
+  assert.doesNotMatch(c.story.en, /[Tt]hree hundred/);
+  assert.match(c.shirts[0].hook.en, /Purple stripe/);
+  assert.doesNotMatch(c.shirts[0].hook.en, /Competitive pricing|Sixty years/);
+  assert.doesNotMatch(c.process[1].body.en, /[Tt]hree hundred/);
+  assert.doesNotMatch(c.process[2].body.en, /monogram/i);
+});
+
 test("no duplicate src or caption among photos", () => {
   const photos = walkPhotos(JSON.parse(read("content.json")));
   const srcs = photos.map((p) => p.src);
@@ -180,22 +223,86 @@ test("photo payload stays under 6 MB", () => {
   assert.ok(bytes < 6 * 1024 * 1024, `photos ${(bytes / 1024 / 1024).toFixed(1)} MB`);
 });
 
-test("image rules have no borders and cover tabs are numbered", () => {
+test("image rules have no borders, cover tabs numbered, photos not cropped", () => {
   const css = read("css/site.css");
   assert.equal((css.match(/img[^}]*border:/g) || []).length, 0);
   assert.match(css, /\.media/);
+  assert.match(css, /\.media\s*\{[\s\S]*object-fit:\s*contain/);
+  assert.match(css, /\.cover__frame img\s*\{[\s\S]*object-fit:\s*contain/);
+  assert.equal((css.match(/\.media\s*\{[^}]*object-fit:\s*cover/g) || []).length, 0);
   assert.match(read("js/cover.js"), /textContent = String\(i \+ 1\)/);
   assert.match(read("js/home.js"), /srcset/);
   assert.match(read("js/home.js"), /fetchpriority/);
   assert.ok(!existsSync(join(ROOT, "js/gallery.js")));
 });
 
-test("theme toggle and form mount exist", () => {
+test("photo captions stay in content for alt text but are not rendered", () => {
+  const home = read("js/home.js");
+  const html = read("index.html");
+  assert.equal(home.includes("figcaption"), false);
+  assert.equal(html.includes("figcaption"), false);
+  assert.equal(read("js/cover.js").includes("cover__caption"), true);
+  assert.match(read("js/zoom/index.js"), /captionEl\.textContent = ""/);
+  assert.match(html, /contact__visit/);
+  assert.match(html, /contact__reach/);
+  assert.equal(html.includes("id=\"clips\""), false);
+  assert.equal(html.includes("label-film"), false);
+  assert.match(home, /step__n/);
+  assert.equal(JSON.parse(read("content.json")).ui.film, undefined);
+});
+
+test("how-it-works and monogram photos are unique files", () => {
+  const c = JSON.parse(read("content.json"));
+  const srcs = [...c.process.map((p) => p.photo.src), ...c.monograms.map((p) => p.src)];
+  assert.equal(new Set(srcs).size, srcs.length);
+  const hashes = srcs.map((s) => createHash("md5").update(readFileSync(join(ROOT, s))).digest("hex"));
+  assert.equal(new Set(hashes).size, hashes.length, srcs.join(", "));
+});
+
+test("clicking a photo opens that photo's 1440 file, not the thumbnail or a neighbour", async () => {
+  const { hiRes } = await import("../js/zoom/index.js");
+  const content = JSON.parse(read("content.json"));
+  const cover = content.cover.sets.flat();
+  const fulls = cover.map(hiRes);
+  assert.equal(new Set(fulls).size, fulls.length, "cover zoom files must be unique");
+  for (const p of cover) {
+    const full = hiRes(p);
+    assert.equal(full, p.src.replace("-720.webp", "-1440.webp"));
+    assert.notEqual(full, p.src);
+    assert.ok(!full.includes("-720."));
+    assert.ok(existsSync(join(ROOT, full)), full);
+  }
+  const a = content.why[0].photo;
+  const b = content.why[1].photo;
+  assert.notEqual(hiRes(a), hiRes(b));
+  assert.equal(hiRes(a), a.src.replace("-720.webp", "-1440.webp"));
+  assert.match(read("js/zoom/index.js"), /removeAttribute\("srcset"\)/);
+  assert.match(read("js/cover.js"), /openZoom\(\{[\s\S]*photo/);
+  assert.match(read("css/site.css"), /\.zoom::backdrop/);
+  assert.equal((read("css/site.css").match(/box-shadow/g) || []).length, 0);
+  assert.match(read("content.json"), /"zoomClose"/);
+  assert.match(read("js/home.js"), /data-full/);
+});
+
+test("theme toggle, form mount, and back to top exist", () => {
   assert.match(read("index.html"), /id="theme"/);
   assert.match(read("index.html"), /id="form"/);
+  assert.match(read("index.html"), /id="to-top"/);
   assert.match(read("js/theme.js"), /wg-theme/);
   assert.match(read("js/form.js"), /web3forms/);
+  assert.match(read("js/home.js"), /back-to-top/);
   assert.match(read("css/site.css"), /max-width:\s*768px/);
+  assert.match(read("css/site.css"), /\.to-top\.is-on/);
+  assert.match(read("content.json"), /"toTop"/);
+});
+
+test("back to top stays hidden until the page is scrolled", async () => {
+  const { isPastFold, SHOW_AFTER } = await import("../js/back-to-top/index.js");
+  assert.equal(isPastFold(0), false);
+  assert.equal(isPastFold(SHOW_AFTER), false);
+  assert.equal(isPastFold(SHOW_AFTER + 1), true);
+  assert.match(read("js/back-to-top/index.js"), /scrollTo/);
+  assert.match(read("js/back-to-top/index.js"), /prefers-reduced-motion/);
 });
 
 test("sanitised export has no private trees and no zip in repo", () => {

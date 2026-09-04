@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Win Guide since 1960 / 穎佳</title>
-  <meta name="description" content="Win Guide Limited. Tailor-made shirts in Causeway Bay, Hong Kong, since 1960." />
-  <meta property="og:title" id="og-title" content="Win Guide since 1960" />
-  <meta property="og:description" id="og-desc" content="Professional tailor-made shirts in Causeway Bay. Since 1960." />
+  <meta name="description" content="Win Guide Limited. Tailor-made shirts made in Hong Kong, Causeway Bay, since 1960." />
+  <meta property="og:title" id="og-title" content="Win Guide · Since 1960" />
+  <meta property="og:description" id="og-desc" content="Made in Hong Kong. Professional tailor-made shirts in Causeway Bay, since 1960." />
   <meta property="og:image" content="assets/brand/logo.png" />
   <link rel="icon" href="assets/brand/logo.png" />
   <script type="application/ld+json" id="ldjson">{}</script>
@@ -35,7 +35,10 @@
 
   <section class="hero wrap" id="hero">
     <div class="hero__copy">
-      <p class="label" id="since">Win Guide since 1960</p>
+      <div class="hero__lockup">
+        <p class="hero__since" id="since">Since 1960</p>
+        <p class="hero__origin" id="origin">Made in Hong Kong</p>
+      </div>
       <h1 class="display" id="tagline">Visit Win Guide, exit a winning guy.</h1>
       <p class="lede" id="story"></p>
       <div class="cta-row">
@@ -85,8 +88,6 @@
     <ul class="mills" id="mills"></ul>
     <p class="label" id="label-cloth">Cloth, as posted 2021</p>
     <div class="tiers" id="tiers"></div>
-    <p class="label" id="label-film">Film</p>
-    <div class="clips" id="clips"></div>
   </section>
 
   <section class="section section--alt" id="contact">
@@ -94,27 +95,29 @@
       <p class="label" id="label-contact">Contact us now</p>
       <h2 class="display" id="enquire-heading">Enquire now</h2>
       <div class="contact">
-        <div>
+        <div class="contact__visit">
           <p id="address"></p>
           <p class="muted" id="mtr"></p>
           <p id="hours-days"></p>
           <p class="muted" id="hours-closed"></p>
           <p class="muted" id="pay"></p>
-          <div class="cta-row">
-            <a class="btn" id="office" href="tel:+85228956868">Call</a>
-            <a class="btn btn--ghost" id="office2" href="tel:+85225768492"></a>
-            <a class="btn" id="whatsapp" href="#">WhatsApp</a>
-            <a class="btn btn--ghost" id="email" href="mailto:shirt@winguide.com.hk">shirt@winguide.com.hk</a>
-          </div>
           <p><a id="map-link" href="#">Map</a> · <a id="fb" href="#">Facebook</a> · <a id="ig" href="#">Instagram</a></p>
           <iframe class="map" id="map-embed" title="Island Beverley, Causeway Bay" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Island+Beverley+Causeway+Bay+Hong+Kong&output=embed"></iframe>
         </div>
-        <div id="form"></div>
+        <div class="contact__reach">
+          <div class="cta-row">
+            <a class="btn" id="office" href="tel:+85228956868">Call</a>
+            <a class="btn" id="whatsapp" href="#">WhatsApp</a>
+            <a class="btn btn--ghost" id="email" href="mailto:shirt@winguide.com.hk">shirt@winguide.com.hk</a>
+          </div>
+          <div id="form"></div>
+        </div>
       </div>
     </div>
   </section>
 
   <footer class="foot">Win Guide Limited · 穎佳 · Causeway Bay · since 1960</footer>
+  <button class="theme to-top" id="to-top" type="button" aria-hidden="true" tabindex="-1">Back to top</button>
   <script type="module" src="js/home.js"></script>
 </body>
 </html>

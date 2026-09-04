@@ -12,12 +12,16 @@
     "zh": "度身訂造嚟 Win Guide，一著啱身變終極 winning guy。"
   },
   "since": {
-    "en": "Win Guide since 1960",
-    "zh": "穎佳 · 始於一九六零"
+    "en": "Since 1960",
+    "zh": "始於一九六零"
+  },
+  "origin": {
+    "en": "Made in Hong Kong",
+    "zh": "香港製造"
   },
   "story": {
-    "en": "Professional tailor-made shirts in Causeway Bay. More than sixty years, three hundred cloths, Italian, English and Japanese mills, cut and sewn in Hong Kong.",
-    "zh": "銅鑼灣專業度身訂造恤衫。六十多年、三百多款布料，意大利、英國、日本廠布，一律香港製造。"
+    "en": "Tailor-made shirts in Causeway Bay. Come in and get measured.",
+    "zh": "銅鑼灣度身訂造恤衫。到店量身即可。"
   },
   "nav": {
     "why": {
@@ -228,12 +232,60 @@
   "why": [
     {
       "title": {
-        "en": "300+ cloths",
-        "zh": "三百多款布料"
+        "en": "Dress to impress",
+        "zh": "著得體，第一印象"
       },
       "body": {
-        "en": "Italian, English and Japanese mills. Thomas Mason, Albini, Alumo, S.I.C. Tess.",
-        "zh": "意大利、英國、日本廠布。Thomas Mason、Albini、Alumo、S.I.C. Tess。"
+        "en": "Job interview, client meeting, a first date. Walk in looking like you meant it.",
+        "zh": "見工、見客、第一次約會。走進門，人看起來就是認真的。"
+      },
+      "photo": {
+        "src": "assets/photos/white-daphne-2-720.webp",
+        "kind": "person",
+        "caption": {
+          "en": "White tailored shirt on a stone ledge.",
+          "zh": "白色度身恤衫，石台上實着。"
+        },
+        "srcset": "assets/photos/white-daphne-2-720.webp 720w, assets/photos/white-daphne-2-1440.webp 1440w",
+        "w": 958,
+        "h": 1426,
+        "ratio": 0.67,
+        "bucket": "4/5",
+        "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABwBgCdASoYACQAPtlWpU2oJKOiNVv8AQAbCWUAygAjf0NAkq/ODl7Y9f5al7LOKhgQ8yy8wg+IE2kFHAAA/lkyJw0riQ6fXnq+E7H6sPQFuXwNPmHgK5Q2gKwUdWcyh1j1SS2QAkJev1QwOnpWgXRg57VUN6kAks/d0Jws4HUbNP/ZeVNNU8S54wQqe+7TMbPOiv5WahRTmjtuOXNorB6AGCN6ApwAAAA="
+      }
+    },
+    {
+      "title": {
+        "en": "Guaranteed fit, made for you",
+        "zh": "保證合身，專為你造"
+      },
+      "body": {
+        "en": "Measured for you, then cloth, collar, buttons and embroidery — an ordinary shirt becomes yours.",
+        "zh": "按你的身形量度，再選布、領型、鈕扣與刺繡。一件普通恤衫，變成真正屬於你的一件。"
+      },
+      "photo": {
+        "src": "assets/photos/extra-105047598533075-720.webp",
+        "srcset": "assets/photos/extra-105047598533075-720.webp 720w, assets/photos/extra-105047598533075-1440.webp 1440w",
+        "w": 1440,
+        "h": 1440,
+        "ratio": 1,
+        "bucket": "1/1",
+        "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQBACdASoYABgAPu1ssVCppiUiqAqpMB2JZQDDNA8w/OsbuJr6ldNHcjYfWBVMwAD+sIYaz7p6SXwtQWQK0iHlaluYkd4DZGvEHankJ7DA6Ux86nslS9pAsG6AAA==",
+        "kind": "detail",
+        "caption": {
+          "en": "Mandarin collar and rounded cuff on light blue linen.",
+          "zh": "淺藍色麻質企領與圓形袖口特寫。"
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "Great value for money",
+        "zh": "超值，真材實料"
+      },
+      "body": {
+        "en": "Three hundred-plus mill cloths, experienced tailors, about 20 to 30 percent below typical Hong Kong quotes for the same cloth.",
+        "zh": "三百多款廠布、經驗裁縫，同級布料約低兩至三成。"
       },
       "photo": {
         "src": "assets/photos/extra-103974508640384-720.webp",
@@ -252,36 +304,12 @@
     },
     {
       "title": {
-        "en": "27 collar styles",
-        "zh": "二十七種領型"
+        "en": "A factory still in Hong Kong",
+        "zh": "工場仍在香港"
       },
       "body": {
-        "en": "Spread, hidden-button, wing-tip, mandarin, mini-point. See them on the shop wall.",
-        "zh": "方領、暗扣尖領、翼領、企領、細尖領。舖內牆上可看。"
-      },
-      "photo": {
-        "src": "assets/photos/extra-102586228779212-720.webp",
-        "kind": "storefront",
-        "caption": {
-          "en": "Shop floor with collar styles and a since-1960 bag.",
-          "zh": "舖面領款展示與始於一九六零購物袋。"
-        },
-        "srcset": "assets/photos/extra-102586228779212-720.webp 720w, assets/photos/extra-102586228779212-1440.webp 1440w",
-        "w": 881,
-        "h": 638,
-        "ratio": 1.38,
-        "bucket": "3/2",
-        "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQBACdASoYABIAPtlepE2oJaOpN/qoASAbCWcAz2QaNL4WJcNC8J4VVVal9oqAAAD+l3118M0jGZRW6MPb7gjhcWKR3MHZWHy83sTkWrfIssV4m2P4VrwntojrHnINaOqlEfagiDBkAA=="
-      }
-    },
-    {
-      "title": {
-        "en": "Made in Hong Kong",
-        "zh": "香港製造"
-      },
-      "body": {
-        "en": "Cut and sewn here. Global ordering and worldwide delivery if you cannot visit.",
-        "zh": "在此裁剪車縫。不能到店亦可全球訂造、全球送貨。"
+        "en": "A local factory and craft since 1960. Shirtmaking like this is rare now.",
+        "zh": "本地工場，手藝始於一九六零。這樣的恤衫工藝，現時已少見。"
       },
       "photo": {
         "src": "assets/photos/extra-115458134158688-720.webp",
@@ -297,30 +325,6 @@
         "bucket": "3/2",
         "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABQBACdASoYABAAPu1iqk4ppaQiMAgBMB2JYwCdAB5T/u5RvU7PeGL7rqEAAP7fqvMIP32/EXKSfD06IziDDbCbauEpALXQkfTPFWsxDbUZvpDM1h0A0W/0dklI8dSMXthb5cCzZN3Hv0E+sIueA4cUvp7r5g4fHTWfMJ80GFNIAA=="
       }
-    },
-    {
-      "title": {
-        "en": "Men and women",
-        "zh": "男裝女裝"
-      },
-      "body": {
-        "en": "The same cloth, the same collar wall, measured for the person in front of us.",
-        "zh": "同一批布、同一面領牆，按眼前這個人量。"
-      },
-      "photo": {
-        "src": "assets/photos/white-daphne-2-720.webp",
-        "kind": "person",
-        "caption": {
-          "en": "White tailored shirt on a stone ledge.",
-          "zh": "白色度身恤衫，石台上實着。"
-        },
-        "srcset": "assets/photos/white-daphne-2-720.webp 720w, assets/photos/white-daphne-2-1440.webp 1440w",
-        "w": 958,
-        "h": 1426,
-        "ratio": 0.67,
-        "bucket": "4/5",
-        "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABwBgCdASoYACQAPtlWpU2oJKOiNVv8AQAbCWUAygAjf0NAkq/ODl7Y9f5al7LOKhgQ8yy8wg+IE2kFHAAA/lkyJw0riQ6fXnq+E7H6sPQFuXwNPmHgK5Q2gKwUdWcyh1j1SS2QAkJev1QwOnpWgXRg57VUN6kAks/d0Jws4HUbNP/ZeVNNU8S54wQqe+7TMbPOiv5WahRTmjtuOXNorB6AGCN6ApwAAAA="
-      }
     }
   ],
   "shirts": [
@@ -331,8 +335,8 @@
         "zh": "鮮明紫"
       },
       "hook": {
-        "en": "High quality cotton. Custom-made. Professional tailors. Competitive pricing. Sixty years of experience.",
-        "zh": "優質純棉。度身訂造。專業裁縫。價錢公道。六十多年經驗。"
+        "en": "Purple stripe on white. Floral inner collar, then your mark on the cuff.",
+        "zh": "白底紫條。領座內側花卉布，袖口再繡上你的記號。"
       },
       "specs": [
         {
@@ -779,32 +783,32 @@
       "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABwBACdASoYABgAPu1oqk+ppiOiKA1RMB2JYwAAJbULQPbl0vYbtvDCfHfNgADeWWW+X/cD9db58nR2GB+dkO3FxOmgQTmzrrsnNtg8RD46qtUCXqYxr3CS9RdkP+XRYg3++HgJoAA="
     },
     {
-      "src": "assets/photos/extra-120254390345729-720.webp",
+      "src": "assets/photos/extra-137340481970453-720.webp",
       "kind": "detail",
       "caption": {
-        "en": "MIRROR monogram on a light check.",
-        "zh": "淺色格子布上的 MIRROR 刺繡。"
+        "en": "Joyce monogram on a white textured cuff.",
+        "zh": "白色織紋袖口刺繡 Joyce。"
       },
-      "srcset": "assets/photos/extra-120254390345729-720.webp 720w, assets/photos/extra-120254390345729-1440.webp 1440w",
-      "w": 914,
-      "h": 914,
-      "ratio": 1,
-      "bucket": "1/1",
-      "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQBACdASoYABgAPu1mq08ppaOiKA1RMB2JYwC06BERQtav/NS4HjCNl76sptXAAAD+xcJFvBmv3tuozLZWkTbLhuNuWrZsypd4sq8zPYLAZ+pHh/i6iy3LNQ/C0FpG6DPlZcK9UBvgd6xUyH2JEsXdscSBwAAA"
+      "srcset": "assets/photos/extra-137340481970453-720.webp 720w, assets/photos/extra-137340481970453-1440.webp 1440w",
+      "w": 958,
+      "h": 1426,
+      "ratio": 0.67,
+      "bucket": "4/5",
+      "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADQBQCdASoYACQAPu1oq1CppaOisBVYATAdiUAYbgXBPOJum34XEHKfzCKKR9C7aYom62Yja9O8AP7pGoYtK9jxXvWbCw5l3MWscUphb9g5LqYvNEBn8wclHqe4ui8NNfdFZj87ToY9rD+EYVnF5/J3Erq7mXyuoZxV0TMIn8g86yU5C0kYe6iLbumjiWIdIAA="
     },
     {
-      "src": "assets/photos/extra-120254380345730-720.webp",
+      "src": "assets/photos/extra-114754777562357-720.webp",
       "kind": "detail",
       "caption": {
-        "en": "ERROR monogram on light blue diamond cloth.",
-        "zh": "淺藍菱紋布上的 ERROR 刺繡。"
+        "en": "Black embroidered B.C. monogram on gingham cuff.",
+        "zh": "細格袖口上的黑色 B.C. 刺繡。"
       },
-      "srcset": "assets/photos/extra-120254380345730-720.webp 720w, assets/photos/extra-120254380345730-1440.webp 1440w",
-      "w": 715,
-      "h": 716,
-      "ratio": 1,
-      "bucket": "1/1",
-      "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQBACdASoYABgAPu1qsFAppiUiqAqpMB2JZQDG9BEcyxaHU37lXgXkmFVoq71mAAD+UY+7NwtjEVBSYdtlope1J0ZJbOW8R5mAXUeTSHjPootff8Zzs6vE9tRT9MebPYgAAAAA"
+      "srcset": "assets/photos/extra-114754777562357-720.webp 720w, assets/photos/extra-114754777562357-1440.webp 1440w",
+      "w": 1440,
+      "h": 1800,
+      "ratio": 0.8,
+      "bucket": "4/5",
+      "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACwBACdASoYAB4APu1ip02ppaOiMAgBMB2JYwDA3A+CwFEzYLvjhHZZZ1wU24gAAP5f3bj9QyXnkUfK6TNCrGBQcFnOATIqyxrCUvE0EMV13H9LnLjjUKQDJA4T7l/t847dToqOMZ/9LvSst6QIwOdoYvz0xpIA"
     }
   ],
   "mills": [
@@ -864,18 +868,18 @@
         "zh": "銅鑼灣舖內量身。可帶一件合身的舊恤衫。"
       },
       "photo": {
-        "src": "assets/photos/extra-148165654221269-720.webp",
-        "kind": "storefront",
+        "src": "assets/photos/extra-123989719972196-720.webp",
+        "kind": "workshop",
         "caption": {
-          "en": "Cutting tables, collar display and mannequins.",
-          "zh": "裁床、領款展示與模特。"
+          "en": "Contrast-collar shirts on the cutting table with shears.",
+          "zh": "工作檯上的對比領恤衫與剪刀。"
         },
-        "srcset": "assets/photos/extra-148165654221269-720.webp 720w, assets/photos/extra-148165654221269-1440.webp 1440w",
-        "w": 881,
-        "h": 638,
-        "ratio": 1.38,
-        "bucket": "3/2",
-        "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQBACdASoYABIAPtlepE2oJaOpN/qoASAbCWcAz2QaNL4WJcNC8J4VVVal9oqAAAD+l3118M0jGZRW6MPb7gjhcWKR3MHZWHy83sTkWrfIssV4m2P4VrwntojrHnINaOqlEfagiDBkAA=="
+        "srcset": "assets/photos/extra-123989719972196-720.webp 720w, assets/photos/extra-123989719972196-1440.webp 1440w",
+        "w": 1440,
+        "h": 1440,
+        "ratio": 1,
+        "bucket": "1/1",
+        "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBQCdASoYABgAPu1irFAppSQisBgIATAdiUAY3oIgFFG6fsy6EiC18vz0+rLE/WkAAP7U2hTW2KjIy9GlQ58yG1Wi2kVjMHPyX369KjWWjhJLQRaNi+5i42Pf2wBxNrK7AtvehsfqDlRObbCzxcaWXsWkavkhkdDi641d+nKWuxX2k2kQH8AA"
       }
     },
     {
@@ -884,8 +888,8 @@
         "zh": "選布"
       },
       "body": {
-        "en": "Three hundred-plus bolts. Cotton, linen, silk. We will say what the cloth will do.",
-        "zh": "三百多卷布。棉、麻、絲。我們會說明布的特性。"
+        "en": "We help you pick cotton, linen or silk for the climate and the job.",
+        "zh": "我們按氣候與場合，幫你選棉、麻或絲。"
       },
       "photo": {
         "src": "assets/photos/extra-102584272112741-720.webp",
@@ -908,22 +912,22 @@
         "zh": "試身"
       },
       "body": {
-        "en": "Collar, cuff, placket, monogram. Then a fitting before the final sew.",
-        "zh": "領、袖、門襟、刺繡。車縫前再試身。"
+        "en": "A fitting before the final sew. We mark what to change.",
+        "zh": "車縫前再試身。不合的地方，我們會標出來改。"
       },
       "photo": {
-        "src": "assets/photos/extra-148165707554597-720.webp",
-        "kind": "storefront",
+        "src": "assets/photos/extra-115458137492021-720.webp",
+        "kind": "workshop",
         "caption": {
-          "en": "Service counter with light blue bolts and Thomas Mason boxes.",
-          "zh": "櫃檯上的淺藍布卷與 Thomas Mason 盒。"
+          "en": "Pressing a white dress shirt at the workbench.",
+          "zh": "工作檯上熨燙白色禮服恤衫。"
         },
-        "srcset": "assets/photos/extra-148165707554597-720.webp 720w, assets/photos/extra-148165707554597-1440.webp 1440w",
-        "w": 881,
-        "h": 638,
-        "ratio": 1.38,
+        "srcset": "assets/photos/extra-115458137492021-720.webp 720w, assets/photos/extra-115458137492021-1440.webp 1440w",
+        "w": 1440,
+        "h": 964,
+        "ratio": 1.49,
         "bucket": "3/2",
-        "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQBACdASoYABIAPtlepE2oJaOpN/qoASAbCWcAz2QaNL4WJcNC8J4VVVal9oqAAAD+l3118M0jGZRW6MPb7gjhcWKR3MHZWHy83sTkWrfIssV4m2P4VrwntojrHnINaOqlEfagiDBkAA=="
+        "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JYgCdAAvUEsIhejf5ywAA/tDDMWrkz/9MetvzpXWQ3fCpOEIL2q1CVTPekrPBvLhzVwK/nVX/uzpDwmLhXoDtqj2CvqAgxKGuWd6ElsVHHezm4iCd7FWAAAA="
       }
     },
     {
@@ -981,8 +985,8 @@
       },
       "price": "HK$760+",
       "note": {
-        "en": "About 20 to 30 percent below typical Hong Kong quotes for the same cloth.",
-        "zh": "同級布料約低兩至三成。"
+        "en": "Italian and English mill cotton. Confirm in store.",
+        "zh": "意大利與英國廠棉。到店確認現價。"
       }
     }
   ],
@@ -1078,10 +1082,8 @@
       "zh": "星期一至六上午十時至晚上七時四十五分。星期日及公眾假期休息。"
     },
     "office": "+852 2895 6868",
-    "office2": "+852 2576 8492",
     "fax": "+852 2895 3322",
     "tel": "+85228956868",
-    "tel2": "+85225768492",
     "whatsapp": "+852 6050 7456",
     "whatsappTel": "+85260507456",
     "whatsappName": {
@@ -1189,10 +1191,6 @@
       "en": "Cloth, as posted 2021",
       "zh": "布料價錢（二零二一年刊出）"
     },
-    "film": {
-      "en": "Film",
-      "zh": "影片"
-    },
     "contact": {
       "en": "Contact us now",
       "zh": "立即聯絡"
@@ -1200,6 +1198,22 @@
     "map": {
       "en": "Map",
       "zh": "地圖"
+    },
+    "zoomOpen": {
+      "en": "View larger",
+      "zh": "放大相片"
+    },
+    "zoomClose": {
+      "en": "Close",
+      "zh": "關閉"
+    },
+    "zoomHint": {
+      "en": "Scroll or pinch to zoom. Drag to move.",
+      "zh": "滾動或兩指放大，拖移畫面。"
+    },
+    "toTop": {
+      "en": "Back to top",
+      "zh": "返回頁頂"
     }
   }
 }
