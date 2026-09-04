@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Win Guide — style reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400&family=Noto+Sans+TC:wght@300;400&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="nav__logo" href="index.html">Win Guide</a>
+    <nav class="nav__links">
+      <a href="shirts.html">Shirts</a>
+      <a href="fabrics.html">Fabrics</a>
+      <a href="visit.html">Visit</a>
+      <a href="styleguide.html" aria-current="page">Style</a>
+    </nav>
+    <button class="lang" type="button">中文</button>
+  </header>
+  <main class="page">
+    <p class="label">Master style reference</p>
+    <h1 class="display">Charcoal field. Serif display. One indigo.</h1>
+    <p class="lede">Tokens from the logo, woven label, and product photos. Layout restraint from Joyce, inverted to dark.</p>
+
+    <section>
+      <p class="label">Palette</p>
+      <div class="swatches" id="swatches"></div>
+    </section>
+
+    <section>
+      <p class="label">Type</p>
+      <h2 class="display">The Classic White</h2>
+      <p>Visit Win Guide, exit a winning guy. 度身訂造 Win Guide，一着襯身變終極 winning guy.</p>
+    </section>
+
+    <section>
+      <p class="label">Components</p>
+      <div class="card" style="max-width:280px">
+        <div class="card__media" style="aspect-ratio:4/5;background:var(--bg-alt)"></div>
+        <h3 class="card__title">The Timeless Azure</h3>
+        <p class="muted">Italian cotton. Butterfly lining.</p>
+      </div>
+      <ul class="specs">
+        <li>100% cotton</li>
+        <li>Spread collar</li>
+        <li>Double cuff</li>
+      </ul>
+      <p><a href="visit.html">Book a visit</a></p>
+      <p><button class="btn" type="button">Primary</button></p>
+    </section>
+  </main>
+  <footer class="foot">
+    <p>Rm 4, 12/F Island Beverley, Causeway Bay</p>
+  </footer>
+  <script>
+    const names = ["--bg","--bg-alt","--line","--text","--text-muted","--accent","--accent-hover","--on-accent"];
+    const box = document.getElementById("swatches");
+    const styles = getComputedStyle(document.documentElement);
+    for (const n of names) {
+      const v = styles.getPropertyValue(n).trim();
+      const el = document.createElement("div");
+      el.className = "swatch";
+      el.innerHTML = `<i style="background:var(${n})"></i><span>${n} ${v}</span>`;
+      box.appendChild(el);
+    }
+  </script>
+</body>
+</html>

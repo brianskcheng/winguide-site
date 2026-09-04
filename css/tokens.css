@@ -1,0 +1,44 @@
+:root {
+  /* From the charcoal logo square (~#222) */
+  --bg: #141414;
+  --bg-alt: #1c1c1c;
+  --line: #2e2e2e;
+  /* From product photos: off-white cloth, muted grey */
+  --text: #f3f1ec;
+  --text-muted: #9b9890;
+  /* From the woven WIN GUIDE label indigo */
+  --accent: #3a4580;
+  --accent-hover: #4f5a96;
+  --on-accent: #f3f1ec;
+
+  --font-display: "Cormorant Garamond", "Noto Serif TC", "PMingLiU", serif;
+  --font-body: "Inter", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 2.75rem;
+  --font-size-hero: 3.5rem;
+
+  --leading-tight: 1.2;
+  --leading-body: 1.7;
+  --tracking-display: -0.01em;
+  --tracking-label: 0.12em;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  --nav-height: 60px;
+  --max-width: 1200px;
+  --radius: 0;
+  --hairline: 1px;
+  --transition: 0.3s ease;
+  --hover-scale: 1.02;
+}
