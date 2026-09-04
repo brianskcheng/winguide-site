@@ -1,6 +1,6 @@
 # Win Guide Limited / 穎佳
 
-Bespoke shirts, Hong Kong, since 1960. Bilingual site (English and Traditional Chinese).
+Bespoke shirts, Hong Kong, since 1960. One bilingual landing page (English and Traditional Chinese). Light theme by default, dark toggle.
 
 **Live:** https://brianskcheng.github.io/winguide-site/
 
@@ -28,11 +28,15 @@ Import again:
 
 ```bash
 node scripts/import-facebook.mjs <unzipped-export-dir>
+node scripts/extract-posts.mjs
 node scripts/build-content.mjs
+node scripts/compress-videos.mjs
 ```
 
-## Pages
+## Site
 
-Home, shirts, fabrics, visit. Lang toggle is stored in the browser.
+Single page: Hero, cover slideshow, Why, The work, Testimonials, How it works, Contact. Lang and theme toggles are stored in the browser.
 
-Next: WhatsApp number, custom domain, booking. See [docs/NEXT.md](docs/NEXT.md).
+Enquire form posts to shirt@winguide.com.hk via Web3Forms once `enquiry.accessKey` is in `content.json`. Until then, call and WhatsApp carry the action.
+
+Next: custom domain, Web3Forms key. See [docs/NEXT.md](docs/NEXT.md).

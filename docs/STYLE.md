@@ -1,6 +1,6 @@
 # Win Guide style reference
 
-Source: Facebook export (logo, woven labels, product photos, post format) plus Joyce portfolio restraint flipped to dark. Tokens live in `css/tokens.css`. Preview: `styleguide.html`.
+Source: Facebook export (logo, woven labels, product photos, post format) plus Joyce portfolio restraint. Tokens live in `css/tokens.css`. Preview: `styleguide.html`. Light is the default; dark is a toggle.
 
 ## Identity
 
@@ -10,17 +10,17 @@ Logo: charcoal square, white line-art shirt, serif small-caps WIN GUIDE, 穎佳 
 
 ## Colour
 
-| Token | Value | Source |
-|---|---|---|
-| `--bg` | `#141414` | Logo charcoal, slightly deeper |
-| `--bg-alt` | `#1c1c1c` | Raised panels |
-| `--line` | `#2e2e2e` | 1px hairlines |
-| `--text` | `#f3f1ec` | Cloth off-white |
-| `--text-muted` | `#9b9890` | Secondary |
-| `--accent` | `#3a4580` | Woven label indigo |
-| `--accent-hover` | `#4f5a96` | Hover / focus |
+| Token | Light | Dark | Source |
+|---|---|---|---|
+| `--bg` | `#f6f3ee` | `#16130f` | Warm paper / warm near-black |
+| `--bg-alt` | `#fffdfa` | `#1e1a15` | Raised panels |
+| `--line` | `#ddd7cd` | `#332d25` | 1px hairlines |
+| `--text` | `#1b1815` | `#f3eee5` | Ink / cloth off-white |
+| `--text-muted` | `#6c645a` | `#a29788` | Secondary |
+| `--accent` | `#8c6a3d` | `#c2a06a` | Brass, not indigo |
+| `--accent-hover` | `#6f5330` | `#d6b988` | Hover / focus |
 
-Accent is for links, focus rings, and the one primary button. No purple. No extra colour.
+Accent is for links, focus rings, and the one primary button. No extra colour. No emoji in copy.
 
 ## Type
 
@@ -35,32 +35,21 @@ Accent is for links, focus rings, and the one primary button. No purple. No extr
 
 Joyce rules: 60px fixed nav, 1200px cap, section padding 4–6rem, no radius, no shadow, 1px hairlines, 0.3s ease, image hover scale 1.02.
 
-- Product cards: 4 / 5.
+- Product cards and cover frames: 4 / 5.
 - Clips: 16 / 9.
 - Grids: 3 columns desktop, 1 column under 768px.
+- Cover: three portraits as a set; one portrait on phones.
 
-## Components
+## Page order
 
-Nav: logo left, uppercase page links, lang toggle (accent fill, no radius).
-Hero: full-bleed product or cover photo, dark wash at the bottom, Cormorant headline.
-Section label: uppercase Inter xs + hairline.
-Product card: photo, name, one-line hook.
-Spec list: the Facebook post format — fabric, collar, front, buttons, thread, cuff, inner band.
-Price tier: name, price, one sentence.
-Hours block: Mon–Sat / closed Sun.
-Button: accent fill, Inter uppercase, no radius.
-Footer: hairline, address, phone, email.
+Hero (type) → cover slideshow → Why → The work → Testimonials → How it works → Contact us now.
 
 ## Photos
 
-Product shots sit on `--bg` or their original dark radial grey. Do not recolour or add filters. `object-fit: cover`. Store interior stays in Visit only.
-
-## Copy format (shirt)
-
-`The <Name>` — hook. Then category. Then spec bullets. Footer (hours, address, phone, email) lives on Visit, not on every card.
+Every text block has image support. Every image has a bilingual caption. Product shots sit on `--bg` or their original ground. Do not recolour. Store interior lives in How it works.
 
 ## Do / do not
 
-Do reuse tokens. Do keep one overlay / detail panel.
+Do reuse tokens. Do keep one brass accent.
 Do not invent hex colours outside `tokens.css`.
 Do not add a second modal shell, drop shadows, or rounded cards.
