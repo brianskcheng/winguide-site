@@ -1,15 +1,13 @@
 :root {
-  /* From the charcoal logo square (~#222) */
-  --bg: #141414;
-  --bg-alt: #1c1c1c;
-  --line: #2e2e2e;
-  /* From product photos: off-white cloth, muted grey */
-  --text: #f3f1ec;
-  --text-muted: #9b9890;
-  /* From the woven WIN GUIDE label indigo */
-  --accent: #3a4580;
-  --accent-hover: #4f5a96;
-  --on-accent: #f3f1ec;
+  --bg: #f6f3ee;
+  --bg-alt: #fffdfa;
+  --surface: #fffdfa;
+  --line: #ddd7cd;
+  --text: #1b1815;
+  --text-muted: #6c645a;
+  --accent: #8c6a3d;
+  --accent-hover: #6f5330;
+  --on-accent: #fffdfa;
 
   --font-display: "Cormorant Garamond", "Noto Serif TC", "PMingLiU", serif;
   --font-body: "Inter", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
@@ -41,4 +39,16 @@
   --hairline: 1px;
   --transition: 0.3s ease;
   --hover-scale: 1.02;
+}
+
+[data-theme="dark"] {
+  --bg: #16130f;
+  --bg-alt: #1e1a15;
+  --surface: #1e1a15;
+  --line: #332d25;
+  --text: #f3eee5;
+  --text-muted: #a29788;
+  --accent: #c2a06a;
+  --accent-hover: #d6b988;
+  --on-accent: #16130f;
 }

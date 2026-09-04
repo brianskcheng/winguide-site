@@ -27,18 +27,19 @@ export function bindLang(render) {
   return () => lang;
 }
 
-export function fillNav(data, lang, current) {
+export function fillNav(data, lang) {
   const map = [
-    ["nav-shirts", "shirts.html", data.nav.shirts],
-    ["nav-fabrics", "fabrics.html", data.nav.fabrics],
-    ["nav-visit", "visit.html", data.nav.visit],
+    ["nav-why", "#why", data.nav.why],
+    ["nav-work", "#work", data.nav.work],
+    ["nav-testimonials", "#testimonials", data.nav.testimonials],
+    ["nav-how", "#how", data.nav.how],
+    ["nav-contact", "#contact", data.nav.contact],
   ];
   for (const [id, href, label] of map) {
     const a = document.getElementById(id);
     if (!a) continue;
     a.textContent = t(label, lang);
     a.href = href;
-    if (current === href) a.setAttribute("aria-current", "page");
   }
   const logo = document.getElementById("logo");
   if (logo) logo.textContent = t(data.wordmark, lang);
@@ -46,4 +47,12 @@ export function fillNav(data, lang, current) {
 
 export function pageShell(title) {
   document.title = title;
+}
+
+export function esc(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }

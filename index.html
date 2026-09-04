@@ -3,45 +3,117 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Win Guide Limited / 穎佳</title>
+  <title>Win Guide since 1960 / 穎佳</title>
+  <meta name="description" content="Win Guide Limited. Tailor-made shirts in Causeway Bay, Hong Kong, since 1960." />
+  <meta property="og:title" id="og-title" content="Win Guide since 1960" />
+  <meta property="og:description" id="og-desc" content="Professional tailor-made shirts in Causeway Bay. Since 1960." />
+  <meta property="og:image" content="assets/brand/logo.png" />
+  <link rel="icon" href="assets/brand/logo.png" />
+  <script type="application/ld+json" id="ldjson">{}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400&family=Noto+Sans+TC:wght@300;400&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/site.css" />
+  <script>try{if(localStorage.getItem("wg-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 </head>
 <body>
   <header class="nav">
-    <a class="nav__logo" id="logo" href="index.html">Win Guide</a>
+    <a class="nav__logo" id="logo" href="#hero">Win Guide</a>
     <nav class="nav__links">
-      <a id="nav-shirts" href="shirts.html">Shirts</a>
-      <a id="nav-fabrics" href="fabrics.html">Fabrics</a>
-      <a id="nav-visit" href="visit.html">Visit</a>
+      <a id="nav-why" href="#why">Why</a>
+      <a id="nav-work" href="#work">The work</a>
+      <a id="nav-testimonials" href="#testimonials">Clients</a>
+      <a id="nav-how" href="#how">How it works</a>
+      <a id="nav-contact" href="#contact">Contact</a>
     </nav>
-    <button class="lang" id="lang" type="button">中文</button>
-  </header>
-  <section class="hero">
-    <div class="hero__visual">
-      <img src="assets/brand/cover.jpg" alt="Win Guide workshop, Causeway Bay" />
+    <div class="nav__tools">
+      <button class="theme" id="theme" type="button" aria-pressed="false">Dark</button>
+      <button class="lang" id="lang" type="button">中文</button>
     </div>
-    <p class="label" id="since"></p>
-    <h1 class="display" id="tagline"></h1>
+  </header>
+
+  <section class="hero wrap" id="hero">
+    <p class="label" id="since">Win Guide since 1960</p>
+    <h1 class="display" id="tagline">Visit Win Guide, exit a winning guy.</h1>
     <p class="lede" id="story"></p>
   </section>
-  <main class="page" style="padding-top:0">
-    <p class="label">Why</p>
-    <ul class="usps" id="usps"></ul>
-    <p class="label">Process</p>
-    <ol class="usps" id="process"></ol>
-    <p class="label">Client</p>
-    <blockquote>
-      <p id="tes-quote"></p>
-      <p class="muted"><strong id="tes-name"></strong> — <span id="tes-role"></span></p>
-    </blockquote>
-    <p class="label">Film</p>
+
+  <section class="section wrap" id="cover">
+    <p class="label" id="label-cover">Cover</p>
+    <div class="cover" id="cover-root"></div>
+  </section>
+
+  <section class="section section--alt" id="why">
+    <div class="wrap">
+      <p class="label" id="label-why">Why</p>
+      <h2 class="display" id="title-why">Why Win Guide</h2>
+      <div class="why" id="why-grid"></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="work">
+    <p class="label" id="label-work">The work</p>
+    <h2 class="display" id="title-work">Shirts from the shop floor</h2>
+    <div class="work-list" id="work-list"></div>
+  </section>
+
+  <section class="section section--alt" id="testimonials">
+    <div class="wrap">
+      <p class="label" id="label-tes">Clients</p>
+      <h2 class="display" id="title-tes">Sixteen years</h2>
+      <blockquote class="reveal">
+        <p id="tes-quote"></p>
+        <p class="muted"><strong id="tes-name"></strong> — <span id="tes-role"></span></p>
+      </blockquote>
+      <div id="tes-video" class="clips" style="grid-template-columns:1fr;max-width:40rem"></div>
+      <p class="label" id="label-mono">Monograms</p>
+      <div class="band" id="monograms"></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="how">
+    <p class="label" id="label-how">How it works</p>
+    <h2 class="display" id="title-how">Measure. Cloth. Fit. Deliver.</h2>
+    <div class="steps" id="process"></div>
+    <p class="label" id="label-workshop">Workshop</p>
+    <div class="band" id="workshop"></div>
+    <p class="label" id="label-shop">The shop</p>
+    <div class="band" id="storefront"></div>
+    <p class="label" id="label-mills">Mills</p>
+    <ul class="mills" id="mills"></ul>
+    <p class="label" id="label-cloth">Cloth, as posted 2021</p>
+    <div class="tiers" id="tiers"></div>
+    <p class="label" id="label-film">Film</p>
     <div class="clips" id="clips"></div>
-  </main>
-  <footer class="foot">Win Guide Limited · 穎佳 · Causeway Bay</footer>
+  </section>
+
+  <section class="section section--alt" id="contact">
+    <div class="wrap">
+      <p class="label" id="label-contact">Contact us now</p>
+      <h2 class="display" id="enquire-heading">Enquire now</h2>
+      <div class="contact">
+        <div>
+          <p id="address"></p>
+          <p class="muted" id="mtr"></p>
+          <p id="hours-days"></p>
+          <p class="muted" id="hours-closed"></p>
+          <p class="muted" id="pay"></p>
+          <div class="cta-row">
+            <a class="btn" id="office" href="tel:+85228956868">Call</a>
+            <a class="btn btn--ghost" id="office2" href="tel:+85225768492"></a>
+            <a class="btn" id="whatsapp" href="#">WhatsApp</a>
+            <a class="btn btn--ghost" id="email" href="mailto:shirt@winguide.com.hk">shirt@winguide.com.hk</a>
+          </div>
+          <p><a id="map-link" href="#">Map</a> · <a id="fb" href="#">Facebook</a> · <a id="ig" href="#">Instagram</a></p>
+          <iframe class="map" id="map-embed" title="Island Beverley, Causeway Bay" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Island+Beverley+Causeway+Bay+Hong+Kong&output=embed"></iframe>
+        </div>
+        <div id="form"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">Win Guide Limited · 穎佳 · Causeway Bay · since 1960</footer>
   <script type="module" src="js/home.js"></script>
 </body>
 </html>
