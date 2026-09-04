@@ -3,36 +3,45 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Win Guide Limited</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Win Guide Limited / 穎佳</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400&family=Noto+Sans+TC:wght@300;400&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/site.css" />
 </head>
 <body>
-  <header class="bar">
-    <strong id="brand">Win Guide Limited</strong>
-    <nav>
-      <a href="#fabrics">Fabrics</a>
-      <a href="#process">Process</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#contact">Contact</a>
+  <header class="nav">
+    <a class="nav__logo" id="logo" href="index.html">Win Guide</a>
+    <nav class="nav__links">
+      <a id="nav-shirts" href="shirts.html">Shirts</a>
+      <a id="nav-fabrics" href="fabrics.html">Fabrics</a>
+      <a id="nav-visit" href="visit.html">Visit</a>
     </nav>
-    <button id="lang" type="button">中文</button>
+    <button class="lang" id="lang" type="button">中文</button>
   </header>
-  <main>
-    <section class="hero">
-      <p class="dual" id="brandLine">Win Guide Limited · 穎佳</p>
-      <h1 id="tagline"></h1>
-    </section>
-    <section id="fabrics"><h2>Fabrics</h2><p id="fabricsText"></p></section>
-    <section id="process"><h2>Process</h2><ol id="processList"></ol></section>
-    <section id="gallery"><h2>Gallery</h2><div class="grid" id="galleryGrid"></div></section>
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>WhatsApp: <span id="wa">placeholder</span></p>
-      <p>Phone: <span id="phone">placeholder</span></p>
-      <p>Address: <span id="address">Hong Kong</span></p>
-    </section>
+  <section class="hero">
+    <div class="hero__visual">
+      <img src="assets/brand/cover.jpg" alt="Win Guide workshop, Causeway Bay" />
+    </div>
+    <p class="label" id="since"></p>
+    <h1 class="display" id="tagline"></h1>
+    <p class="lede" id="story"></p>
+  </section>
+  <main class="page" style="padding-top:0">
+    <p class="label">Why</p>
+    <ul class="usps" id="usps"></ul>
+    <p class="label">Process</p>
+    <ol class="usps" id="process"></ol>
+    <p class="label">Client</p>
+    <blockquote>
+      <p id="tes-quote"></p>
+      <p class="muted"><strong id="tes-name"></strong> — <span id="tes-role"></span></p>
+    </blockquote>
+    <p class="label">Film</p>
+    <div class="clips" id="clips"></div>
   </main>
-  <footer id="note"></footer>
-  <script src="app.js"></script>
+  <footer class="foot">Win Guide Limited · 穎佳 · Causeway Bay</footer>
+  <script type="module" src="js/home.js"></script>
 </body>
 </html>

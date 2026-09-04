@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Visit — Win Guide Limited</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400&family=Noto+Sans+TC:wght@300;400&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="nav__logo" id="logo" href="index.html">Win Guide</a>
+    <nav class="nav__links">
+      <a id="nav-shirts" href="shirts.html">Shirts</a>
+      <a id="nav-fabrics" href="fabrics.html">Fabrics</a>
+      <a id="nav-visit" href="visit.html">Visit</a>
+    </nav>
+    <button class="lang" id="lang" type="button">中文</button>
+  </header>
+  <main class="page">
+    <p class="label">Shop</p>
+    <h1 class="display">Visit</h1>
+    <p id="address-en"></p>
+    <p id="address-zh"></p>
+    <p class="muted" id="hours"></p>
+    <p><a id="phone" href="tel:+85228956868"></a></p>
+    <p><a id="email" href="mailto:shirt@winguide.com.hk"></a></p>
+    <p><a id="map" href="https://www.google.com/maps/search/?api=1&query=Island+Beverley+Causeway+Bay+Hong+Kong">Map</a> · <a id="fb" href="https://www.facebook.com/winguideshirt">Facebook</a> · <a id="ig" href="https://www.instagram.com/winguideshirt">Instagram</a></p>
+  </main>
+  <script type="module">
+    import { loadContent, t, bindLang, fillNav, pageShell } from "./js/site.js";
+    const data = await loadContent();
+    bindLang((lang) => {
+      fillNav(data, lang, "visit.html");
+      pageShell(`${t(data.nav.visit, lang)} — ${t(data.brand, lang)}`);
+      document.getElementById("address-en").textContent = data.visit.address.en;
+      document.getElementById("address-zh").textContent = data.visit.address.zh;
+      document.getElementById("hours").textContent = t(data.visit.hours, lang);
+      const phone = document.getElementById("phone");
+      phone.href = `tel:${data.visit.tel}`;
+      phone.textContent = data.visit.phone;
+      const email = document.getElementById("email");
+      email.href = `mailto:${data.visit.email}`;
+      email.textContent = data.visit.email;
+      document.getElementById("map").href = data.visit.map;
+      document.getElementById("fb").href = data.visit.facebook;
+      document.getElementById("ig").href = data.visit.instagram;
+    });
+  </script>
+</body>
+</html>

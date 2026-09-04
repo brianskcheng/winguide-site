@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fabrics — Win Guide Limited</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400&family=Noto+Sans+TC:wght@300;400&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="nav__logo" id="logo" href="index.html">Win Guide</a>
+    <nav class="nav__links">
+      <a id="nav-shirts" href="shirts.html">Shirts</a>
+      <a id="nav-fabrics" href="fabrics.html">Fabrics</a>
+      <a id="nav-visit" href="visit.html">Visit</a>
+    </nav>
+    <button class="lang" id="lang" type="button">中文</button>
+  </header>
+  <main class="page">
+    <p class="label">Cloth</p>
+    <h1 class="display">Fabrics</h1>
+    <p class="lede" id="lede"></p>
+    <div id="tiers"></div>
+    <p class="label">Pay</p>
+    <p id="pay"></p>
+  </main>
+  <script type="module">
+    import { loadContent, t, bindLang, fillNav, pageShell } from "./js/site.js";
+    const data = await loadContent();
+    bindLang((lang) => {
+      fillNav(data, lang, "fabrics.html");
+      pageShell(`${t(data.nav.fabrics, lang)} — ${t(data.brand, lang)}`);
+      document.getElementById("lede").textContent =
+        lang === "zh"
+          ? "價格按二零二一年專頁刊出。到店確認現價。"
+          : "Prices as posted in 2021. Confirm in store.";
+      document.getElementById("tiers").innerHTML = data.fabrics
+        .map(
+          (f) =>
+            `<article class="tier"><p class="muted">${t(f.name, lang)}</p><strong>${f.price}</strong><p>${t(f.note, lang)}</p></article>`
+        )
+        .join("");
+      document.getElementById("pay").textContent = data.payments.join(" · ");
+    });
+  </script>
+</body>
+</html>
