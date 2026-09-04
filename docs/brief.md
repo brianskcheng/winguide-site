@@ -1,28 +1,23 @@
 # Win Guide Limited — site brief
 
-Bespoke tailor-made shirts. Hong Kong. Also known as 穎佳.
+Bespoke tailor-made shirts. Hong Kong. 穎佳. Since 1960.
 
-## Content now
+## Live facts (from the shop Facebook export)
 
-Public facts only. Photos and long copy are placeholders until the owner supplies a pack.
+- Store: Rm 4, 12/F Island Beverley, Causeway Bay (opposite Sogo) / 銅鑼灣金百利12樓4室
+- Phone: +852 2895 6868
+- Email: shirt@winguide.com.hk
+- Hours: Mon–Sat 10:00–19:45; closed Sunday and public holidays
+- Fabrics: 300+ (Italy, England, Japan; Thomas Mason)
+- Choice: 27 collars, 25 button colours, 30 embroidery patterns
+- Prices as posted 2021: poly-cotton HK$390; cotton HK$530+; Thomas Mason HK$760+
+- Pay: Octopus, Visa, Mastercard, Amex, UnionPay, JCB
+- Social: facebook.com/winguideshirt, instagram.com/winguideshirt
 
-- Name: Win Guide Limited / 穎佳
-- Offer: bespoke, made-to-measure shirts
-- Channels: Facebook and Instagram (historically used for younger-audience marketing)
-- Site type: bilingual brochure (EN + Traditional Chinese)
-- Deploy: GitHub Pages at https://brianskcheng.github.io/winguide-site/
-- Enquiry: WhatsApp / phone / map links as placeholders; optional no-backend form later
-- Booking backend: out of scope (future integration job, not this brochure)
+## Site
 
-## Acceptance (Given / When / Then)
-
-1. Given a visitor opens the home page, when the page loads, then they see the brand name in English and Chinese and a short offer line.
-2. Given a visitor, when they open Fabrics / Process / Gallery / Contact, then each section is reachable without a page error.
-3. Given a visitor on a phone, when they view the site, then the layout remains readable (single column).
-4. Given placeholders, when they view Gallery, then they see labelled placeholder tiles, not broken images.
-5. Given Contact, when they look for next steps, then they see placeholder WhatsApp, phone, and address fields.
-6. Given the footer, when they read credits, then they see a permission note that photos will be replaced with owner assets.
+Four pages, one `content.json`, one token file. Dark charcoal field, Cormorant display, Inter body, one indigo accent.
 
 ## Out of scope
 
-Login, payments, booking API, scraping private social posts.
+Booking, WhatsApp (no number in the export), custom domain, remaining clips.

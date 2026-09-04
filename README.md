@@ -1,36 +1,38 @@
 # Win Guide Limited / 穎佳
 
-Public bilingual brochure for a Hong Kong bespoke-shirt maker. English and Traditional Chinese. Photos and long copy are placeholders until the owner supplies licensed assets.
+Bespoke shirts, Hong Kong, since 1960. Bilingual site (English and Traditional Chinese).
 
 **Live:** https://brianskcheng.github.io/winguide-site/
 
-This repo is the source of truth for the live site. Luna keeps only a local baseline for its own acceptance check. Do not deploy a second “baseline” Pages site.
+Style: [docs/STYLE.md](docs/STYLE.md) and [styleguide.html](styleguide.html). Tokens in `css/tokens.css` only.
 
-## Preview on your machine
+## Preview
 
 ```bash
-python -m http.server 4174 --bind 127.0.0.1
+npx --yes serve -l 4174
 ```
 
-Then open http://127.0.0.1:4174/
+Or any static server at the repo root. Open http://127.0.0.1:4174/
 
-## What is here
-
-| File | Purpose |
-|---|---|
-| `index.html`, `styles.css`, `app.js`, `content.json` | The live site |
-| `docs/brief.md` | What the site must show |
-| `docs/NEXT.md` | Next build steps (owner pack first) |
-| `docs/content-slots.json` | Extra owner slots not yet on the page |
-| `tests/acceptance.test.mjs` | String checks for brand, sections, placeholders |
-| `.github/workflows/pages.yml` | Publish to GitHub Pages on push to `main` |
-
-## Check before you push
+## Check
 
 ```bash
 node --test tests/acceptance.test.mjs
 ```
 
-## Next
+## Reference asset
 
-Replace placeholders in `content.json` with owner-supplied facts and licensed photos. See [docs/NEXT.md](docs/NEXT.md). Do not invent contact details or scrape private social posts.
+Sanitised Facebook export: `reference/facebook-export/`. No DMs, followers, or devices. The original zip is not in the repo.
+
+Import again:
+
+```bash
+node scripts/import-facebook.mjs <unzipped-export-dir>
+node scripts/build-content.mjs
+```
+
+## Pages
+
+Home, shirts, fabrics, visit. Lang toggle is stored in the browser.
+
+Next: WhatsApp number, custom domain, booking. See [docs/NEXT.md](docs/NEXT.md).
