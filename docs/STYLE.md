@@ -2,6 +2,8 @@
 
 Source: Facebook export (logo, woven labels, product photos, post format) plus menswear e-commerce proportions (Luca Faloni / Charles Tyrwhitt). Tokens live in `css/tokens.css`. Preview: `styleguide.html`. Light is the default; dark is a toggle.
 
+> **House style, Dec 2026.** The live page keeps the identity, colour and voice below, with a new layout: a portrait with two close-ups, a grid of six shirts, one brass running stitch between bands. Its rules are in `css/page.css`. The Layout, Images and Page order sections below describe the page before that and are kept for reference.
+
 ## Identity
 
 Win Guide Limited / 穎佳. Shirtmaker since 1960. Voice: confident, light humour, bilingual EN + 繁體. Chinese is Hong Kong written Chinese (書面語) with local tailor words (恤衫、舖、工場、度身訂造), not spoken Cantonese and not line-by-line English. Tagline stays 「六十年香港製造 / 一着，就啱身」.

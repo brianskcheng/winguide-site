@@ -571,7 +571,7 @@ const content = {
   visit: {
     address: {
       en: "Rm 1204, 12/F, Island Beverley, 1 Great George Street, Causeway Bay, Hong Kong (opposite Sogo)",
-      zh: "香港銅鑼灣紀利佐治街1號金百利12樓1204室（崇光對面）",
+      zh: "香港銅鑼灣記利佐治街1號金百利12樓1204室（崇光對面）",
     },
     mtr: { en: "Causeway Bay MTR Exit E, turn right.", zh: "銅鑼灣港鐵站 E 出口，轉右。" },
     hours: {
